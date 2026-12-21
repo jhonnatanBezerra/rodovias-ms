@@ -97,6 +97,19 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <div class="fil" id="abas" role="group" aria-label="O que mostrar no mapa"><button data-a="f">Federais<span> (BR)</span></button><button data-a="e">Estaduais<span> (MS)</span></button><button data-a="d">Desvios</button></div>
 <div id="sit"><p class="rot">Situação</p><div class="fil" id="fil" role="group" aria-label="Alertas mostrados no mapa"></div></div></div>
 <section id="pn" aria-labelledby="pnt" hidden><div class="pt0"><h2 id="pnt"></h2><button id="fecha">Fechar</button></div><div id="lista"></div></section>
+<style>
+#av0{border:0;border-radius:14px;padding:22px 22px 20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--papel);color:var(--ink);box-shadow:0 10px 40px #0007}
+#av0::backdrop{background:#0c171b99}
+#av0 h2{margin:0 0 8px;font-size:23px;line-height:1.15}#av0 p{margin:0 0 12px}
+#av0 .av{font-size:15px;padding:9px 12px;background:light-dark(#fff3c4,#4a3a06)}
+#av0 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 14px;font-size:15px}#av0 dt{font-weight:800}#av0 dd{margin:0}
+#av0 button{width:100%;background:var(--ink);color:var(--papel);border-color:var(--ink);font-weight:800}
+</style>
+<dialog id="av0" aria-labelledby="av0t"><h2 id="av0t">Confirme antes de viajar</h2>
+<p class="av" id="av0v" hidden></p>
+<p>Este mapa não é um canal oficial e a situação das estradas muda em horas. Ligue para a <b>PRF (191)</b> ou para a <b>Polícia Militar Rodoviária (198)</b> antes de sair, e não atravesse água na pista.</p>
+<dl><dt>BRs</dt><dd id="av0b"></dd><dt>MSs</dt><dd>BPMRv e Agesul, 21/12/2026 às 7h</dd></dl>
+<button type="button" id="av0k" autofocus>Entendi, ver o mapa</button></dialog>
 <template id="sobre"><div class="fim">
 <p class="av">Este mapa não é um canal oficial e os dados mudam em horas. Antes de viajar, confirme com a PRF (191) ou com a Polícia Militar Rodoviária (198).</p>
 <p><b>De quando são os dados.</b> BRs: boletim da PRF de 21/12/2026, às 13h30. MSs: BPMRv e Agesul, 21/12/2026, às 7h.</p>
@@ -281,6 +294,10 @@ function velho(){const br=horaBR(),v=[[sel.f,'BRs',br],[sel.e,'MSs',HORA_MS],[se
  const n=v.map(x=>x[1]),l=n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0];
  const t=`Dados com mais de 12 horas: ${l}. A situação pode ter mudado. Confirme no 191 ou 198 antes de sair.`;if(e.textContent!=t)e.textContent=t}
 setInterval(()=>dados&&velho(),6e4);
+/* aviso ao abrir o site */
+function avisoInicial(){const v=[['BRs',horaBR()],['MSs e desvios',HORA_MS]].filter(x=>!(Date.now()-x[1]<12*36e5)).map(x=>x[0]),e=$('av0v');
+ e.hidden=!v.length;e.textContent=v.length==2?'Os dados deste mapa têm mais de 12 horas. A situação pode ter mudado.':`Os dados de ${v[0]} têm mais de 12 horas. A situação pode ter mudado.`;
+ $('av0b').textContent='PRF, '+(dados.hora||'sem data identificada');const d=$('av0');$('av0k').onclick=()=>d.close();d.onclick=q=>{if(q.target==d)d.close()};if(d.showModal)d.showModal();else d.setAttribute('open','')}
 let pnq='',infoAberta=true;
 function painel(q){pnq=q;$('pn').hidden=!q;$('pn').className=q;$('inf').setAttribute('aria-expanded',q=='i');$('rts').setAttribute('aria-expanded',q=='d');if(!q)return;$('pnt').textContent=q=='d'?'Rotas alternativas':'Informações';
  if(q=='d')$('lista').innerHTML='<p class="nota" style="margin-bottom:10px">Toque em um trajeto para ver o caminho no mapa.</p>'+listaRotas();else $('lista').replaceChildren($('sobre').content.cloneNode(true));$('pn').scrollTop=0}
@@ -304,7 +321,7 @@ map.on('popupopen',()=>{if(cel()&&pnq){if(pnq=='i')infoAberta=false;painel('');r
 painel('i');
 map.setView([-21.5,-55],7);
 try{localStorage.removeItem('prf-boletim')}catch{}
-carrega(PADRAO,true);
+carrega(PADRAO,true);avisoInicial();
 document.fonts?.ready.then(()=>rotulos());
 addEventListener('resize',()=>{map.invalidateSize()});
 }</script></body></html>
