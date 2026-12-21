@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--fora:light-dark(#cfe3e6,#0c171b);--terra:light-dark(#fbfaf3,#1a292e);--div:light-dark(#e4e0cf,#26393f);--papel:light-dark(#fff,#132025);--ink:light-dark(#14252b,#e9f0ee);--sub:light-dark(#52646a,#a3b5b8);--linha:light-dark(#d9dfdd,#2c4046);--br:light-dark(#2d454e,#a9c0c4);--ms:light-dark(#b0703a,#c98d57);--tot:light-dark(#c8102e,#ff5468);--par:light-dark(#f5b800,#f7c52d);--lib:light-dark(#15803d,#3fbf74);--urb:light-dark(#d5c5a5,#4a5a5c);--urbl:light-dark(#8f7a50,#93a5a6);--rota:light-dark(#1d4fd7,#7fb0ff)}
+:root{color-scheme:light dark;--fora:light-dark(#cfe3e6,#0c171b);--terra:light-dark(#fbfaf3,#1a292e);--div:light-dark(#e4e0cf,#26393f);--papel:light-dark(#fff,#132025);--ink:light-dark(#14252b,#e9f0ee);--sub:light-dark(#52646a,#a3b5b8);--linha:light-dark(#d9dfdd,#2c4046);--br:light-dark(#2d454e,#a9c0c4);--ms:light-dark(#b0703a,#c98d57);--tot:light-dark(#c8102e,#ff5468);--par:light-dark(#f5b800,#f7c52d);--lib:light-dark(#15803d,#3fbf74);--urb:light-dark(#d5c5a5,#4a5a5c);--urbl:light-dark(#8f7a50,#93a5a6);--rio:light-dark(#8cc0cd,#35697a);--rion:light-dark(#2f7486,#86bccb);--rota:light-dark(#1d4fd7,#7fb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
@@ -24,6 +24,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 .uf{fill:var(--terra);fill-opacity:1;stroke:var(--br);stroke-width:1.5;stroke-opacity:.5}
 .mu{fill:none;stroke:var(--div);stroke-width:1}
 .urb{fill:var(--urb);fill-opacity:1;stroke:var(--urbl);stroke-width:1.2}.perto .sede{display:none}.dst i{color:var(--sub);font-size:13px}.sede{fill:var(--terra);fill-opacity:1;stroke:var(--ink);stroke-width:1.6}
+.rio{stroke:var(--rio);stroke-width:1.1;fill:none}.rig{stroke-width:2.2}.lrio i{color:var(--rion);font-style:italic!important;text-shadow:0 0 3px var(--terra),0 0 3px var(--terra)}
 .vbr{stroke:var(--br);stroke-width:3;fill:none}.vms{stroke:var(--ms);stroke-width:1.8;fill:none}.ter{stroke-width:1;stroke-opacity:.6}.so-e .vms{stroke-width:2.4}.so-e .ter{stroke-width:1.3}
 .trt{stroke:var(--tot);stroke-width:7.5;fill:none}.trp{stroke:var(--par);stroke-width:6.5;fill:none}.trl{stroke:var(--lib);stroke-width:6;fill:none}.trc{stroke:var(--papel);stroke-width:10;fill:none}.trg{stroke-width:12}.trk{stroke:#3a2c00;stroke-width:9.5}.toq{stroke:#000;stroke-opacity:0;stroke-width:22;fill:none;cursor:pointer}
 .so-f .vms,.so-e .vbr{display:none}
@@ -63,6 +64,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 <span data-l="fex"><svg viewBox="0 0 34 10"><path d="M2 5H32" class="trc trk"/><path d="M2 5H32" class="trp"/></svg>Parcial ou com restrição</span>
 <span data-l="fx"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="trl"/></svg>Trecho liberado</span>
 <span data-l="ex"><svg viewBox="0 0 34 16" style="height:16px"><path d="M17 1.500 23.500 8 17 14.500 10.500 8z" fill="var(--terra)" stroke="var(--ms)" stroke-width="1.8"/></svg>Atenção ou sem detalhe</span>
+<span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="rio rig"/></svg>Rio</span>
 <span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="mu"/></svg>Limite de município</span>
 <span><svg viewBox="0 0 34 14" style="height:14px"><rect x="7" y="1" width="20" height="12" rx="3" class="urb"/></svg>Área urbana</span>
 </div></details><p>Desenvolvido por <b>Jhonnatan Bezerra</b><span id="vis" hidden></span></p></div>
@@ -115,7 +117,7 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <p><b>De quando são os dados.</b> BRs: boletim da PRF de 21/12/2026, às 13h30. MSs: BPMRv e Agesul, 21/12/2026, às 7h.</p>
 <p><b>Rodovias estaduais.</b> Pontes ficam no lugar mapeado. Onde o boletim só diz o trecho, o ponto é ilustrativo: toque nele para ver a precisão. A notícia soma 23 interdições totais, mas só 17 itens deixam isso claro.</p>
 <p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, com base em acidentes que a PRF registrou com GPS. A margem costuma ser de 1 a 2 km, maior em trechos com poucos registros.</p>
-<p>Rodovias MS e pontes: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
+<p>Rodovias MS, pontes e rios do sul do estado: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
 <p>Fontes: boletim da PRF, <a href="https://correiodoestado.com.br/cidades/2026/12/21/mato-grosso-do-sul-tem-39-pontos-de-interdicao-em-rodovias-estaduais-e-federais.html">Correio do Estado com dados do BPMRv e da Agesul</a>, dados abertos da PRF, Natural Earth e IBGE (áreas urbanas do Censo 2022, via geobr/Ipea). Desvios: <a href="https://www.opantaneiro.com.br/geral/2026/12/21/pm-rodoviaria-indica-rotas-alternativas-para-trajetos-bloqueados-em-ms.html">O Pantaneiro</a>, <a href="https://www.campograndenews.com.br/cidades/interior/ponte-sobre-rio-dourados-segue-interditada-e-prf-indica-3-rotas-de-desvio">Campo Grande News</a> e <a href="https://acritica.net/cidades/chuvas-deixam-tres-trechos-de-rodovias-interditados-na-regiao-de-caarapo-veja-rotas-alternativas/">A Crítica</a>.</p>
 </div></template></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -212,6 +214,7 @@ L.control.zoom({position:'bottomright',zoomInTitle:'Aproximar',zoomOutTitle:'Afa
 const rend=L.svg({padding:.5}),ln=(p,c)=>L.polyline(p,{className:c,renderer:rend,interactive:false,smoothFactor:1.2});
 const uf=L.polygon(UF.map(r=>[r]),{className:'uf',renderer:rend,interactive:false}).addTo(map);
 MUN.forEach(r=>L.polygon(r,{className:'mu',renderer:rend,interactive:false}).addTo(map));
+RIOS.forEach(([n,g,l])=>ln(l,'rio'+(g?' rig':'')).addTo(map));
 for(const n in URB)URB[n].forEach(a=>L.polygon(a,{className:'urb',renderer:rend,interactive:false}).addTo(map));
 MS_REAL.forEach(([r,p,t])=>ln(p,r.startsWith('BR')?'vbr':t==1?'vms':'vms ter').addTo(map));
 const esc_=[];
@@ -270,6 +273,7 @@ function rotulos(){lbs.clearLayers();const cx=[],z=map.getZoom(),_=$('mapa').cla
  if(aba=='e')for(const o of me)if(o.st!='a')poe(o.rod+(o.km?' km '+o.km:''),o.ll,o.st=='t'?'pt':'pt pp',D,1,4000);
  CID.forEach((c,i)=>{if(i<(z<6.6?8:z<7.6?16:99))poe(c[0],[c[1],c[2]],'cid',[[0,6],[0,-6],[8,0],[-8,0]],0,-900)});
  if(z>=9)DIST.forEach(c=>poe(c[0],[c[1],c[2]],'cid dst',[[0,6],[0,-6],[8,0],[-8,0]],0,-950));
+ if(z>=8){const ja={};RIOS.forEach(([n,g,l])=>{if(!n||(!g&&z<9.2)||(ja[n]=ja[n]||0)>=(z>=10?4:2))return;const v=l.filter(q=>map.getBounds().contains(q));if(v.length<4)return;ja[n]++;poe(n,v[v.length>>1],'lrio',[[6,0],[0,6],[-6,0],[0,-6]],0,-960)})}
  esc_.forEach(([r,ll,c])=>(c=='sbr'?sel.f:sel.e)&&(c=='sbr'||z>=7.8||EST.some(e=>e[0]==r))&&poe(r,ll,c,[[0,0]],1,-800))}
 map.on('moveend',()=>dados&&rotulos());
 const cel=()=>innerWidth<=700,folga=()=>{const a=!$('pn').hidden;return{paddingTopLeft:[24,$('top').offsetHeight+24],paddingBottomRight:[a&&!cel()?400:24,a&&cel()?$('pn').offsetHeight+20:24]}};
