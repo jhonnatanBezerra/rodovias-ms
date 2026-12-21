@@ -49,7 +49,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 .lg summary{cursor:pointer;font-weight:800;font-size:15px;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}.lg summary::-webkit-details-marker{display:none}
 .lg summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:auto}.lg [open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 #leg{display:grid;gap:5px;padding-bottom:8px}#leg span{display:flex;gap:9px;align-items:center}#leg [hidden]{display:none}#leg svg{width:34px;height:10px;flex:none}#leg .mu{stroke-width:2}
-.lg p{margin:0;padding-top:7px;border-top:1px solid var(--linha);font-size:13px}
+.lg p span{display:block;color:var(--sub)}.lg p{margin:0;padding-top:7px;border-top:1px solid var(--linha);font-size:13px}
 .rfn{stroke-width:4;cursor:pointer}.rfc{stroke-width:7}
 </style>
 <div id="mapa" role="application" aria-label="Mapa das rodovias de Mato Grosso do Sul"></div>
@@ -65,7 +65,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 <span data-l="ex"><svg viewBox="0 0 34 16" style="height:16px"><path d="M17 1.500 23.500 8 17 14.500 10.500 8z" fill="var(--terra)" stroke="var(--ms)" stroke-width="1.8"/></svg>Atenção ou sem detalhe</span>
 <span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="mu"/></svg>Limite de município</span>
 <span><svg viewBox="0 0 34 14" style="height:14px"><rect x="7" y="1" width="20" height="12" rx="3" class="urb"/></svg>Área urbana</span>
-</div></details><p>Desenvolvido por <b>Jhonnatan Bezerra</b></p></div>
+</div></details><p>Desenvolvido por <b>Jhonnatan Bezerra</b><span id="vis" hidden></span></p></div>
 <style>
 #top{position:absolute;z-index:500;top:10px;left:10px;max-width:calc(100% - 20px);background:var(--papel);border:1px solid var(--linha);border-radius:10px;box-shadow:0 1px 6px #0003;padding:9px 10px 10px}
 .cab{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
@@ -324,4 +324,7 @@ try{localStorage.removeItem('prf-boletim')}catch{}
 carrega(PADRAO,true);avisoInicial();
 document.fonts?.ready.then(()=>rotulos());
 addEventListener('resize',()=>{map.invalidateSize()});
+/* contador de visitas (GoatCounter): só no site publicado; se falhar, o mapa segue normal */
+if(location.hostname.endsWith('github.io')){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://rodovias-ms.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.body.append(s);
+ fetch('https://rodovias-ms.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{const n=j&&+String(j.count).replace(/\D/g,'');if(n>0){$('vis').textContent=n.toLocaleString('pt-BR')+(n==1?' visita':' visitas');$('vis').hidden=false}}).catch(()=>{})}
 }</script></body></html>
