@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rodovias interditadas em MS</title>
+<meta name="description" content="Mapa interativo das rodovias federais e estaduais de Mato Grosso do Sul com interdições, restrições e liberações do boletim da PRF. A pessoa liga e desliga federais, estaduais e desvios, com rotas alternativas passo a passo, filtra os pontos, e toca neles para ver detalhes. Mapa de estradas em tela cheia, com listras vermelhas nos trechos interditados e verdes nos liberados, legenda e um cartão de controles no topo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--fora:light-dark(#cfe3e6,#0c171b);--terra:light-dark(#fbfaf3,#1a292e);--div:light-dark(#e4e0cf,#26393f);--papel:light-dark(#fff,#132025);--ink:light-dark(#14252b,#e9f0ee);--sub:light-dark(#52646a,#a3b5b8);--linha:light-dark(#d9dfdd,#2c4046);--br:light-dark(#2d454e,#a9c0c4);--ms:light-dark(#b0703a,#c98d57);--tot:light-dark(#c8102e,#ff5468);--par:light-dark(#f5b800,#f7c52d);--lib:light-dark(#15803d,#3fbf74);--urb:light-dark(#d5c5a5,#4a5a5c);--urbl:light-dark(#8f7a50,#93a5a6);--rota:light-dark(#1d4fd7,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--ink);font:16px/1.45 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:var(--papel);border-radius:6px;padding:6px 14px;font-weight:600}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.b1{background:var(--ink);color:var(--papel);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;height:100vh;height:100dvh;overflow:hidden}
+#mapa{height:100%;background:var(--fora);z-index:0}
+</style></head><body><div id="app">
+<style>
+.leaflet-container{font:inherit}
+.uf{fill:var(--terra);fill-opacity:1;stroke:var(--br);stroke-width:1.5;stroke-opacity:.5}
+.mu{fill:none;stroke:var(--div);stroke-width:1}
+.urb{fill:var(--urb);fill-opacity:1;stroke:var(--urbl);stroke-width:1.2}.perto .sede{display:none}.dst i{color:var(--sub);font-size:13px}.sede{fill:var(--terra);fill-opacity:1;stroke:var(--ink);stroke-width:1.6}
+.vbr{stroke:var(--br);stroke-width:3;fill:none}.vms{stroke:var(--ms);stroke-width:1.8;fill:none}.ter{stroke-width:1;stroke-opacity:.6}.so-e .vms{stroke-width:2.4}.so-e .ter{stroke-width:1.3}
+.trt{stroke:var(--tot);stroke-width:7.5;fill:none}.trp{stroke:var(--par);stroke-width:6.5;fill:none}.trl{stroke:var(--lib);stroke-width:6;fill:none}.trc{stroke:var(--papel);stroke-width:10;fill:none}.trg{stroke-width:12}.trk{stroke:#3a2c00;stroke-width:9.5}.toq{stroke:#000;stroke-opacity:0;stroke-width:22;fill:none;cursor:pointer}
+.so-f .vms,.so-e .vbr{display:none}
+.rcs{stroke:var(--papel);stroke-width:10;fill:none}.rln{stroke:var(--rota);stroke-width:5.5;fill:none}.rdx{stroke-dasharray:9 8}
+.rtl i{font-weight:800;background:var(--rota);color:var(--papel);border-radius:4px;padding:2px 7px 0}.leaflet-div-icon{background:none;border:0}
+.mk svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1.5px #0006)}
+.mk.on svg{outline:3px solid var(--ink);outline-offset:3px;border-radius:50%}
+.lb{white-space:nowrap;font-size:13px;line-height:18px;pointer-events:none!important}
+.lb i{font-style:normal;display:block;width:max-content}
+.cid i{color:var(--ink);text-shadow:0 0 3px var(--terra),0 0 3px var(--terra),0 0 2px var(--terra)}
+.sbr i,.sms i{font-weight:800;padding:1px 5px 0;border-radius:4px;background:var(--br);color:var(--papel)}
+.sms i{background:var(--terra);color:var(--ms);border:1px solid var(--ms);padding-top:0}
+.pt i{font-weight:800;background:var(--tot);color:light-dark(#fff,#1b0509);border-radius:4px;padding:2px 7px 0}
+.pp i{background:var(--par);color:#221a00}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--papel);color:var(--ink)}
+.leaflet-popup-content{font-size:15px;line-height:1.4;margin:14px 16px}
+.leaflet-popup-content p{margin:4px 0}.leaflet-popup-content a{color:inherit;font-weight:600;display:inline-block;padding:8px 0}
+.leaflet-bar a{background:var(--papel);color:var(--ink);border-color:var(--linha)}
+.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
+.leaflet-container .leaflet-control-attribution{background:var(--papel);color:var(--sub);font-size:11px}
+.leaflet-control-attribution a{color:inherit}
+.lg{background:var(--papel);color:var(--ink);border:1px solid var(--linha);border-radius:8px;box-shadow:0 1px 5px #0003;padding:0 12px 8px;font-size:14px;line-height:1.35;max-width:270px}
+.lg summary{cursor:pointer;font-weight:800;font-size:15px;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}.lg summary::-webkit-details-marker{display:none}
+.lg summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:auto}.lg [open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+#leg{display:grid;gap:5px;padding-bottom:8px}#leg span{display:flex;gap:9px;align-items:center}#leg [hidden]{display:none}#leg svg{width:34px;height:10px;flex:none}#leg .mu{stroke-width:2}
+.lg p{margin:0;padding-top:7px;border-top:1px solid var(--linha);font-size:13px}
+.rfn{stroke-width:4;cursor:pointer}.rfc{stroke-width:7}
+</style>
+<div id="mapa" role="application" aria-label="Mapa das rodovias de Mato Grosso do Sul"></div>
+<div id="lg" class="lg"><details id="lgd" open><summary>Legenda</summary><div id="leg">
+<span data-l="fx"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="vbr"/></svg>Rodovia federal (BR)</span>
+<span data-l="ex"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="vms"/></svg>Estadual (MS) asfaltada</span>
+<span data-l="ex"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="vms ter"/></svg>MS de terra ou sem informação</span>
+<span data-l="d"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="rln"/></svg>Desvio oficial</span>
+<span data-l="d"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="rln rdx"/></svg>Desvio a confirmar</span>
+<span data-l="fex"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="trt"/></svg>Trecho interditado</span>
+<span data-l="fex"><svg viewBox="0 0 34 10"><path d="M2 5H32" class="trc trk"/><path d="M2 5H32" class="trp"/></svg>Parcial ou com restrição</span>
+<span data-l="fx"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="trl"/></svg>Trecho liberado</span>
+<span data-l="ex"><svg viewBox="0 0 34 16" style="height:16px"><path d="M17 1.500 23.500 8 17 14.500 10.500 8z" fill="var(--terra)" stroke="var(--ms)" stroke-width="1.8"/></svg>Atenção ou sem detalhe</span>
+<span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="mu"/></svg>Limite de município</span>
+<span><svg viewBox="0 0 34 14" style="height:14px"><rect x="7" y="1" width="20" height="12" rx="3" class="urb"/></svg>Área urbana</span>
+</div></details><p>Desenvolvido por <b>Jhonnatan Bezerra</b></p></div>
+<style>
+#top{position:absolute;z-index:500;top:10px;left:10px;max-width:calc(100% - 20px);background:var(--papel);border:1px solid var(--linha);border-radius:10px;box-shadow:0 1px 6px #0003;padding:9px 10px 10px}
+.cab{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+h1{font-size:17px;line-height:1.2;font-weight:800}.hora{color:var(--sub);font-size:13px;line-height:1.35}
+.bts{display:flex;gap:5px;flex:none}.cab button{min-height:32px;padding:3px 10px 1px;font-size:13px;flex:none}
+.cab button[aria-expanded=true]{background:light-dark(#cfe3e6,#2f4f58);border-color:light-dark(#7fa9b1,#6f9aa4)}
+.rot{font-size:13px;color:var(--sub);margin:7px 0 3px}
+.fil{display:flex;flex-wrap:wrap;gap:2px 7px;border:1px solid var(--linha);border-radius:9px;padding:3px}
+.fil button{position:relative;flex:1 1 auto;min-height:32px;border:0;background:none;border-radius:6px;padding:4px 11px 2px;font-size:13.5px;font-weight:600;line-height:1.2;color:var(--sub);white-space:nowrap}
+.fil button+button::before{content:"";position:absolute;left:-4px;top:8px;bottom:8px;width:1px;background:var(--linha)}
+.fil button[aria-pressed=true]{background:light-dark(#cfe3e6,#2f4f58);color:var(--ink);font-weight:800;box-shadow:inset 0 0 0 1.5px light-dark(#7fa9b1,#6f9aa4)}
+#pn{position:absolute;z-index:600;top:10px;right:10px;width:370px;max-height:calc(100% - 150px);overflow-y:auto;background:var(--papel);border:1px solid var(--linha);border-radius:10px;box-shadow:0 2px 10px #0004;padding:0 16px 16px}
+.pt0{position:sticky;top:0;background:var(--papel);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 6px;z-index:1}
+.pt0 h2{margin:0}.pt0 button{min-height:36px;padding:4px 12px 2px;font-size:14px}
+h2{font-size:18px;font-weight:800;margin:20px 0 2px}
+ul{list-style:none}li{border-top:1px solid var(--linha)}li:first-child{border:0}
+li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--sub);font-size:15px}
+.av{font-size:14px;font-weight:600;border:1.5px solid var(--par);border-radius:6px;padding:8px 10px;margin:0 0 10px}
+.rt{border-top:1px solid var(--linha)}.rt>button{display:block;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:11px 0;font-weight:400;font-size:15px}
+.rt strong{display:block;font-size:17px;font-weight:800}.rt[data-on] strong{color:var(--rota)}.rt ol{margin:0 0 10px;padding-left:22px;font-size:15px}.rt li,.rt li:first-child{border:0;padding:3px 0}.rt .nota{margin-bottom:10px}
+.vd{border-color:var(--rota);color:var(--rota)}
+.fim{display:grid;gap:9px;font-size:14.5px}.fim a{color:inherit}
+@media(max-width:700px){#top{left:8px;right:8px;top:8px;max-width:none}.fil{gap:2px 5px}.fil button{padding:5px 4px 3px;font-size:12.5px;min-height:36px}.fil button+button::before{left:-3px}.rot,#abas span{display:none}h1{font-size:15.5px}#top{padding:7px 8px 8px}.fil{margin-top:6px}#pn{top:auto;bottom:0;left:0;right:0;width:auto;max-height:46%;border-radius:12px 12px 0 0}#pn.i{max-height:30%}}
+</style>
+<div id="top"><div class="cab"><div><h1 id="tit">Bloqueios nas rodovias federais de MS</h1><p class="hora" id="hora"></p></div><div class="bts"><button id="rts" aria-expanded="false" aria-controls="pn">Rotas</button><button id="inf" aria-expanded="true" aria-controls="pn">Informações</button></div></div>
+<p class="rot">Rodovias</p>
+<div class="fil" id="abas" role="group" aria-label="O que mostrar no mapa"><button data-a="f">Federais<span> (BR)</span></button><button data-a="e">Estaduais<span> (MS)</span></button><button data-a="d">Desvios</button></div>
+<div id="sit"><p class="rot">Situação</p><div class="fil" id="fil" role="group" aria-label="Alertas mostrados no mapa"></div></div></div>
+<section id="pn" aria-labelledby="pnt" hidden><div class="pt0"><h2 id="pnt"></h2><button id="fecha">Fechar</button></div><div id="lista"></div></section>
+<template id="sobre"><div class="fim">
+<p class="av">Este mapa não é um canal oficial e os dados mudam em horas. Antes de viajar, confirme com a PRF (191) ou com a Polícia Militar Rodoviária (198).</p>
+<p><b>De quando são os dados.</b> BRs: boletim da PRF de 21/12/2026, às 13h30. MSs: BPMRv e Agesul, 21/12/2026, às 7h.</p>
+<p><b>Rodovias estaduais.</b> Pontes ficam no lugar mapeado. Onde o boletim só diz o trecho, o ponto é ilustrativo: toque nele para ver a precisão. A notícia soma 23 interdições totais, mas só 17 itens deixam isso claro.</p>
+<p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, com base em acidentes que a PRF registrou com GPS. A margem costuma ser de 1 a 2 km, maior em trechos com poucos registros.</p>
+<p>Rodovias MS e pontes: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
+<p>Fontes: boletim da PRF, <a href="https://correiodoestado.com.br/cidades/2026/12/21/mato-grosso-do-sul-tem-39-pontos-de-interdicao-em-rodovias-estaduais-e-federais.html">Correio do Estado com dados do BPMRv e da Agesul</a>, dados abertos da PRF, Natural Earth e IBGE (áreas urbanas do Censo 2022, via geobr/Ipea). Desvios: <a href="https://www.opantaneiro.com.br/geral/2026/12/21/pm-rodoviaria-indica-rotas-alternativas-para-trajetos-bloqueados-em-ms.html">O Pantaneiro</a>, <a href="https://www.campograndenews.com.br/cidades/interior/ponte-sobre-rio-dourados-segue-interditada-e-prf-indica-3-rotas-de-desvio">Campo Grande News</a> e <a href="https://acritica.net/cidades/chuvas-deixam-tres-trechos-de-rodovias-interditados-na-regiao-de-caarapo-veja-rotas-alternativas/">A Crítica</a>.</p>
+</div></template></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="geo.js"></script>
+<script>{
+const PADRAO=`PRF INFORMA | 21/12/2026 – 13h30
+🔴 Interdição total
+📍 BR-487, km 42,6 – Itaquiraí/MS divisa com o PR – Interdição total devido à erosão da cabeceira da ponte sobre o Rio Amambai. Sem previsão para liberação.
+📍 BR 163, km 238 - Caarapó / Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
+📍 BR 376, km 26,3 - Fátima do Sul/ Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
+📍 BR 463, km 28 - Ponta Porã/Dourados-  interdição total da pista, em virtude de elevação do nível do rio. Água ocupando a pista. Sem previsão de liberação.
+🟡 Interdição parcial (Pare e Siga/Com restrições)
+📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
+🟢 Liberações
+📍 BR-163, km 206 – Caarapó/MS – Pista totalmente liberada.
+📍 BR-060, km 667 – Bela Vista/MS – Pista totalmente liberada.
+📍 BR-163, km 142 – Naviraí/MS – Pista totalmente liberada.
+📍 BR-163, km 176 – Juti/MS – Pista totalmente liberada.
+📍 BR-163, km 185 – Juti/MS – Pista totalmente liberada.
+📍 BR-163, km 188 – Juti/MS – Pista totalmente liberada.
+📍 BR-163, km 190 – Caarapó/MS – Pista totalmente liberada.
+📍 BR-262, km 706 – Corumbá/MS – Pista totalmente liberada. Obs: Sistema de Pare e Siga, segundo informe da AGESUL deve ser retomado dia 11/01/27.
+📍 BR-163, km 127 – Naviraí/MS – Pista Totalmente liberada.
+📍 BR-163, km 105 – Naviraí/MS – Pista totalmente liberada no sentido decrescente (Guaíra/PR), em virtude de liberação do km 116, porém no sentido crescente liberada somente até o 116, em virtude dos km 117 e 118 ainda estarem totalmente interditados.
+📍 BR-163, km 117 – Itaquiraí/MS – Pista totalmente liberada, após obras emergenciais executadas pela Concessionária Motiva Pantanal dos kms 117 a 119.
+📍 BR-163, km 132 ao km 137 – Naviraí/MS – Pista totalmente liberada, após obras emergenciais executadas pela Concessionária Motiva Pantanal no km 135.
+📍 BR-267, km 347 – Maracaju/MS – Ponte sobre o Rio Brilhante liberada pelo DNIT às 11h do dia 19/12 (permanece sendo monitorada).`;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SV={t:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--tot)" stroke="#fff" stroke-width="1.5"/><path d="M6 12h12" stroke="#fff" stroke-width="4"/></svg>',
+p:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 23 21.5H1z" fill="var(--par)" stroke="#221a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8.5v6M12 16.6v2.4" stroke="#221a00" stroke-width="2.4"/></svg>',
+l:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="var(--lib)" stroke="#fff" stroke-width="1.5"/><path d="m7 12.5 3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.8"/></svg>',
+e:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z" fill="var(--terra)" stroke="var(--ms)" stroke-width="2.6"/><path d="M12 7v6M12 15v2.4" stroke="var(--ms)" stroke-width="2.4"/></svg>'};
+SV.et=SV.e.replace('fill="var(--terra)"','fill="var(--tot)"').replaceAll('"var(--ms)"','"#fff"');SV.ep=SV.e.replace('fill="var(--terra)"','fill="var(--par)"').replaceAll('"var(--ms)"','"#221a00"');SV.ea=SV.e;
+const NOME={t:'Interdição total',p:'Parcial ou com restrição',a:'Atenção ou sem detalhe',l:'Liberadas'};
+SV.a=SV.e;const CURTO={t:'Interditadas',p:'Parciais',a:'Atenção',l:'Liberadas'};const tudo=()=>ABA[aba].every(s=>ver[s]);const ABA={f:['t','p','l'],e:['t','p','a'],x:['t','p','a','l'],n:[]};
+const ico=o=>SV[o.e?'e'+o.st:o.st];
+
+function pos(br,km){const v=BR[+br];if(!v)return null;const n=v.length;
+ if(km<v[0][0]-3||km>v[n-1][0]+3)return null;
+ let i=1;while(i<n-1&&v[i][0]<km)i++;const a=v[i-1],b=v[i];if(b[0]-a[0]>40)return null;
+ const t=(km-a[0])/((b[0]-a[0])||1);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+const num=s=>parseFloat(s.replace(',','.'));
+function ler(txt){const its=[];let st='t';
+ for(let l of txt.split(/\n+/)){l=l.replace(/[*_]/g,'').trim();
+  const m=l.match(/\b(BR|MS)\s*[-–]?\s*(\d{2,3})\s*[,–-]?\s*kms?\s*([\d]+(?:[.,]\d+)?)(?:\s*(?:ao|a|até|e|-)\s*(?:o\s*)?(?:km\s*)?(\d+(?:[.,]\d+)?))?/i);
+  if(!m){if(/🟢|^\W*libera/i.test(l))st='l';else if(/🟡|parcial/i.test(l)&&l.length<90)st='p';else if(/🔴|interdi\S+ total/i.test(l)&&l.length<90)st='t';continue}
+  const r=l.slice(m.index+m[0].length).replace(/^[\s,–—:-]+/,''),q=r.split(/\s*[–—]\s*|\s*-\s+|\s+-/);
+  const lug=q.length>1?q.shift():'',tx=r.slice(lug.length).replace(/^[\s–—-]+/,'');
+  const o={st,rod:m[1].toUpperCase()+'-'+m[2].padStart(3,'0'),km:m[3].replace('.',','),k2:m[4],lug:lug.replace(/\s*\/\s*MS\b/,'').replace(/\s*\/\s*/g,' / '),tx:tx.charAt(0).toUpperCase()+tx.slice(1)};
+  if(m[1].toUpperCase()=='BR'){o.ll=pos(m[2],num(m[3]));if(m[4]&&num(m[4])>num(m[3]))o.fim=num(m[4])}
+  its.push(o)}
+ const d=txt.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})(?:\D{1,8}(\d{1,2}\s*[h:]\s*\d{0,2}))?/);
+ return{its,hora:d?d[1]+(d[2]?' às '+d[2].replace(/\s/g,''):''):''}}
+
+
+const sg=(br,a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b),m=BR[br].filter(p=>p[0]>lo&&p[0]<hi).map(p=>[p[1],p[2]]),s=[pos(br,lo),...m,pos(br,hi)];return a>b?s.reverse():s};
+const cid=n=>{const c=CID.find(c=>c[0]==n);return[c[1],c[2]]},NA=[-22.4995,-54.8646],K7=pos(463,7),SP=[-22.622,-55.622];
+/* sit: s = desvio oficial, c = a confirmar, r = passagem restrita. pernas: [nome, pontos, traçado real?] ; usa: trechos de BR percorridos */
+const ROTAS=[
+{id:'r0',n:'Dourados → Caarapó',sit:'s',meta:'78 km, cerca de 1h25',evita:['BR-163',238],usa:[['163',208,225],['463',0,7]],
+ pernas:[['BR-463',[cid('Dourados'),...sg(463,1,7)],1],['MS-379',RT.a,1],['MS-378',RT.b,1],['MS-278',RT.c,1],['BR-163',sg(163,225,208),1]],
+ passos:['Saia de Dourados pela BR-463 e entre na MS-379 até Carapã (cerca de 30 km).','Siga pela MS-378 até o entroncamento com a MS-278 (cerca de 10 km).','Pegue a MS-278, por Café Porã, até Nova América (cerca de 10 km).','Desça a BR-163 no sentido sul até Caarapó (cerca de 17 km).'],
+ nota:'Indicado pela PM Rodoviária em 21/12, às 7h. A Defesa Civil de Caarapó informou em 19/12 que o caminho é todo asfaltado.'},
+{id:'r1',n:'Fátima do Sul → Dourados',sit:'s',meta:'112 km, cerca de 2h06 (o normal são 41 km)',evita:['BR-376',26.3],usa:[['463',0,7]],
+ pernas:[['MS-278',[...RT.d,...RT.c.slice().reverse()],1],['MS-378',RT.b.slice().reverse(),1],['MS-379',RT.a.slice().reverse(),1],['BR-463',[...sg(463,7,1),cid('Dourados')],1]],
+ passos:['Saia de Fátima do Sul pela MS-278 até Nova América.','Continue na MS-278 até o entroncamento com a MS-378.','Siga pela MS-378 até Carapã.','Pegue a MS-379 e depois a BR-463 até Dourados.'],
+ nota:'Indicado pela PM Rodoviária em 21/12, às 7h.'},
+{id:'r2',n:'Dourados → Ponta Porã',sit:'c',meta:'Distância total não informada',evita:['BR-463',28],usa:[['463',0,7]],
+ pernas:[['BR-463',[cid('Dourados'),...sg(463,1,7)],1],['MS-379',[...RT.a,...RT.e],1],['Trecho a confirmar',[cid('Laguna Carapã'),SP]],['Sanga Puitã',[SP,cid('Ponta Porã')]]],
+ passos:['Saia de Dourados pela BR-463 e, no km 7, vire à esquerda na MS-379.','Siga até Laguna Carapã.','Continue por Sanga Puitã até Ponta Porã.'],
+ nota:'A PRF indicou este caminho em 18/12, no bloqueio anterior da mesma ponte. Não achei confirmação depois que ela fechou de novo: ligue no 191 antes de ir. Também não foi informado por qual estrada seguir de Laguna Carapã a Sanga Puitã, por isso ali a linha é reta. A PRF também citou uma opção mais curta, pela MS-379 e uma estrada recém-asfaltada (menos de 20 km a mais), e outra por Itahum e Nova Itamarati (90 km a mais). Evite esta última sem confirmar: a MS-164 está bloqueada na região de Itamarati.'},
+{id:'r3',n:'Jardim → Porto Murtinho',sit:'r',meta:'Só do amanhecer às 18h',evita:['BR-267',624.5],usa:[['267',482.0,683]],
+ pernas:[['BR-267',sg(267,482.0,683),1]],
+ passos:['Siga pela BR-267. No km 624,5 há um desvio ao lado, sobre o Córrego São Paulo.','Passe devagar e mantenha distância: há água e pedras soltas na pista.','Se chover e o córrego subir, o Exército fecha a passagem na hora.'],
+ nota:'Liberado para todos os veículos, segundo a PRF em 21/12, às 13h30. O desvio pela MS-185 e MS-267, divulgado de manhã, proibia veículos acima de 10 toneladas.'},
+{id:'r4',n:'Ivinhema → Naviraí',sit:'r',meta:'Só veículos leves',usa:[],
+ pernas:[['MS-141',RT.g,1]],
+ passos:['Km 100, perto da Usina Adecoagro: desvio pelo canavial.','Km 125, na Ponte Preta: meia pista, veículos pesados proibidos.','Km 139,2, perto de Sete Placas: desvio de 5 km pelo canavial, ou 75 km pela MS-283 até Novo Horizonte do Sul.'],
+ nota:'Informado pela PM Rodoviária em 21/12, às 7h.'}];
+const RSIT={s:'Desvio oficial',c:'A confirmar',r:'Passa com restrição'};
+const SEM=[['Itaquiraí → Paraná, pela BR-487','A MS-489 só atende veículos leves e tráfego local. A PRF informa a BR-163 liberada no sentido Guaíra, mas o boletim se contradiz sobre os km 117 e 118: confirme no 191.'],
+['Ponta Porã → Antônio João','MS-384 rompida no km 5.'],['Ponta Porã → Bonito','O caminho principal passa pelo mesmo ponto da MS-384.'],['Bela Vista → Dourados','O caminho principal também passa pela MS-384.'],['Batayporã → Dourados','BR-376 fechada no km 26,3.']];
+let rota=ROTAS[0];
+const casa=(o,e)=>e&&o.rod==e[0]&&Math.abs(num(o.km)-e[1])<=5;
+const temRota=o=>o.st!='l'&&!o.e&&ROTAS.find(x=>casa(o,x.evita));
+function alerta(x){const c=dados.its.find(o=>o.st=='t'&&x.usa.some(([b,a,z])=>+o.rod.slice(3)==+b&&o.rod[0]=='B'&&num(o.km)>=a&&num(o.km)<=z));
+ if(c)return`Atenção: o boletim atual tem interdição total nesta rota, na ${c.rod}, km ${c.km}. Não siga sem confirmar no 191.`;
+ if(!padrao&&x.evita&&!dados.its.some(o=>o.st!='l'&&casa(o,x.evita)))return`O bloqueio da ${x.evita[0]} que motivou este desvio não consta no boletim atual. Veja no 191 se a via principal reabriu.`;return''}
+function listaRotas(){return ROTAS.map(x=>{const on=x==rota,al=alerta(x);return`<div class="rt"${on?' data-on':''}><button data-rota="${x.id}" aria-expanded="${on}"><strong>${x.n}</strong><span><b>${RSIT[x.sit]}.</b> ${x.meta}</span></button>${al?`<p class="av">${esc(al)}</p>`:''}${on?`<ol>${x.passos.map(p=>`<li>${p}</li>`).join('')}</ol><p class="nota">${x.nota}</p><p class="av">Confirme no 191 ou 198 antes de sair e não atravesse água na pista.</p>`:''}</div>`}).join('')+`<h2>Sem rota alternativa informada</h2><ul>${SEM.map(s=>`<li style="padding:10px 0"><strong>${s[0]}</strong><span class="tx">${s[1]}</span></li>`).join('')}</ul>`}
+function vaiRota(id){rota=ROTAS.find(x=>x.id==id);sel.f=sel.d=true;if(!ver.t){ver.t=true;if(tudo())todos(true)}map.closePopup();pinta();painel('d');enquadra();desenha();const o=document.querySelector('.rt[data-on]');$('pn').scrollTop=o.offsetTop-54}
+
+const map=L.map('mapa',{zoomSnap:.25,minZoom:5.5,maxZoom:13,zoomControl:false,maxBounds:[[-36,-68],[-9,-41]]});
+L.control.zoom({position:'bottomright',zoomInTitle:'Aproximar',zoomOutTitle:'Afastar'}).addTo(map);map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+const rend=L.svg({padding:.5}),ln=(p,c)=>L.polyline(p,{className:c,renderer:rend,interactive:false,smoothFactor:1.2});
+const uf=L.polygon(UF.map(r=>[r]),{className:'uf',renderer:rend,interactive:false}).addTo(map);
+MUN.forEach(r=>L.polygon(r,{className:'mu',renderer:rend,interactive:false}).addTo(map));
+for(const n in URB)URB[n].forEach(a=>L.polygon(a,{className:'urb',renderer:rend,interactive:false}).addTo(map));
+MS_REAL.forEach(([r,p,t])=>ln(p,r.startsWith('BR')?'vbr':t==1?'vms':'vms ter').addTo(map));
+const esc_=[];
+for(const k in BR){let s=[];const v=BR[k];v.forEach((p,i)=>{if(i&&p[0]-v[i-1][0]>40){ln(s,'vbr').addTo(map);s=[]}s.push([p[1],p[2]])});ln(s,'vbr').addTo(map);
+ for(let a=v[0][0]+25;a<v[v.length-1][0];a+=95){const q=pos(k,a);if(q)esc_.push(['BR-'+k.padStart(3,'0'),q,'sbr'])}
+ if(v[v.length-1][0]<30){const m=v[v.length>>1];esc_.push(['BR-'+k,[m[1],m[2]],'sbr'])}}
+for(const[r,p]of MS_REAL){let k=0;for(let i=1;i<p.length;i++)k+=111*Math.hypot(p[i][0]-p[i-1][0],(p[i][1]-p[i-1][1])*.93);if(k>10)esc_.push([r,p[p.length>>1],r[0]=='B'?'sbr':'sms'])}
+
+CID.forEach(c=>L.circleMarker([c[1],c[2]],{radius:3.2,className:'sede',renderer:rend,interactive:false}).addTo(map));
+const pts=L.layerGroup().addTo(map),lbs=L.layerGroup().addTo(map);
+const ver={t:true,p:true,a:true,l:true};const sel={f:true,e:false,d:true};let aba='f';let dados,padrao=true,marks={};
+const est=EST.map((e,i)=>({id:'e'+i,e:true,st:/não detalhada/.test(e[4])?'a':e[3],rod:e[0],km:e[1],lug:e[2],tx:e[4],desv:e[5],ll:e[6],pr:e[7]}));
+const PREC={x:'Posição na ponte, pelo OpenStreetMap.',k:'Posição medida pelo km informado, em cima da estrada. Pode errar alguns km.',p:'Ponte mais provável do trecho. Confirme no local.',t:'Local exato não informado: o ponto só indica o trecho, em cima da estrada.'};
+const daAba=()=>[...(sel.e?est:[]),...(sel.f?dados.its:[])];
+function pop(o){const g=o.ll.map(n=>n.toFixed(5)).join(',');
+ return`<b>${esc(o.rod)}${o.km?', km '+esc(o.km)+(o.fim?' ao '+o.k2:''):''}</b><p>${esc(o.lug)}</p><p>${o.e?'<b>'+NOME[o.st]+'.</b> ':''}${esc(o.tx)}</p>${o.desv?`<p>Desvio: ${esc(o.desv)}</p>`:''}${o.aviso?`<p><b>${esc(o.aviso)}</b></p>`:''}${o.e?`<p>${PREC[o.pr]}</p>`:''}${o.e&&o.pr!='x'?'':`<a href="https://www.google.com/maps/search/?api=1&query=${g}" target="_blank" rel="noopener">Abrir no Google Maps</a>${temRota(o)?`<button class="vd" data-rota="${temRota(o).id}">Ver rota alternativa</button>`:''}`}`}
+const opPop=()=>({maxWidth:280,maxHeight:240,autoPanPaddingTopLeft:[12,$('top').offsetHeight+16],autoPanPaddingBottomRight:[pnq&&!cel()?400:12,12]});
+/* interditado = listra vermelha, liberado = listra verde, em volta do km; tamanho mínimo na tela para ser vista de longe */
+const lib=L.layerGroup().addTo(map),kd=(a,b)=>111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])*.925),pe=[...Object.values(MS_REAL)];
+function anda(ls,i,k,passo,falta){const o=[];let l=ls[i],n=0;
+ for(;;){while(k+passo>=0&&k+passo<l.length){const a=l[k],b=l[k+passo],d=kd(a,b);if(d>=falta){const t=falta/d;o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);return o}falta-=d;k+=passo;o.push(b)}
+  if(++n>4)return o;const p=l[k],x=ls.findIndex(q=>q!=l&&(kd(q[0],p)<.4||kd(q[q.length-1],p)<.4));if(x<0)return o;const q=ls[x];ls=ls.filter(z=>z!=l);l=q;if(kd(q[0],p)<.4){k=0;passo=1}else{k=q.length-1;passo=-1}o.push(l[k])}}
+function faixaMS(o,mei){const ls=pe.filter(l=>l[0]==o.rod).map(l=>l[1]);let m=[3,0,0,null];
+ ls.forEach((l,i)=>{for(let k=0;k<l.length-1;k++){const a=l[k],b=l[k+1],dx=(b[1]-a[1])*.925,dy=b[0]-a[0],t=Math.max(0,Math.min(1,((o.ll[1]-a[1])*.925*dx+(o.ll[0]-a[0])*dy)/(dx*dx+dy*dy||1))),q=[a[0]+dy*t,a[1]+(b[1]-a[1])*t],d=kd(q,o.ll);if(d<m[0])m=[d,i,k,q]}});
+ if(!m[3])return null;const[,i,k,q]=m,l=ls[i],corta=(v,x)=>{const n=[...l];n[v]=q;return anda([...ls.slice(0,i),n,...ls.slice(i+1)],i,v,x,mei)};
+ return[...corta(k+1,-1).reverse(),q,...corta(k,1)]}
+function faixa(o,f){if(o.e)return faixaMS(o,f);const k=+o.rod.slice(3),v=BR[k],a=num(o.km),b=o.fim||a,m=(a+b)/2,mei=Math.max((b-a)/2,f),u=v[v.length-1][0],lim=x=>Math.min(u,Math.max(v[0][0],x));
+ const p=sg(k,lim(m-mei),lim(m+mei));return p.some(q=>!q)?null:p}
+const listrado=o=>o.ll&&ver[o.st]&&o.st!='a';
+function listras(){lib.clearLayers();const km=156.543*Math.cos(21.5*Math.PI/180)/2**map.getZoom();
+ for(const o of daAba().filter(listrado).sort((a,b)=>'lpt'.indexOf(a.st)-'lpt'.indexOf(b.st)||(b.e?1:0)-(a.e?1:0))){const t=o.st=='t',p=faixa(o,Math.max(1,km*(o.st=='l'?12:o.e?9:14)));if(!p||p.length<2){o.ic=true;continue}o.ic=false;
+  ln(p,{t:'trc trg',p:'trc trk',l:'trc'}[o.st]).addTo(lib);ln(p,'tr'+o.st).addTo(lib);
+  L.polyline(p,{className:'toq',renderer:rend}).bindTooltip(o.rod+(o.km?' km '+o.km+(o.fim?' ao '+o.k2:''):'')+{t:': interditado',p:': parcial ou com restrição',l:': liberado'}[o.st],{sticky:true}).bindPopup(pop(o),opPop()).addTo(lib)}}
+map.on('zoomend',()=>dados&&listras());
+function desenha(){pts.clearLayers();marks={};
+ const vr=pnq=='d';if(sel.d)for(const x of [...ROTAS].sort((a,b)=>(a.sit=='s')-(b.sit=='s')))if(x.sit!='r'&&!alerta(x)&&!(vr&&x==rota)){for(const p of x.pernas)ln(p[1],'rcs rfc').addTo(pts);for(const p of x.pernas)L.polyline(p[1],{className:'rln rfn'+(x.sit=='s'?'':' rdx'),renderer:rend,smoothFactor:1.2}).bindTooltip('Desvio: '+x.n,{sticky:true}).on('click',()=>vaiRota(x.id)).addTo(pts)}
+ if(vr){for(const p of rota.pernas)ln(p[1],'rcs').addTo(pts);for(const p of rota.pernas)ln(p[1],'rln'+(p[2]&&rota.sit!='c'?'':' rdx')).addTo(pts)}
+ listras();const todos=daAba().filter(o=>o.ll&&ver[o.st]&&(!listrado(o)||o.ic));
+ for(const o of todos){const z=o.e?(aba=='e'?25:20):o.st=='t'?30:o.st=='p'?28:18;
+  if(o.fim)ln(sg(+o.rod.slice(3),num(o.km),o.fim),'tr'+o.st).addTo(pts);
+  marks[o.id]=L.marker(o.ll,{icon:L.divIcon({className:'mk',html:ico(o),iconSize:[z,z]}),zIndexOffset:{t:3000,p:2000,a:1000,l:0}[o.st]-(o.e?500:0),title:o.rod+(o.km?' km '+o.km:'')+' – '+o.lug,alt:o.rod+' '+o.lug}).bindPopup(pop(o),opPop()).addTo(pts)}
+ rotulos()}
+const cv=document.createElement('canvas').getContext('2d');
+function rotulos(){lbs.clearLayers();const cx=[],z=map.getZoom(),_=$('mapa').classList.toggle('perto',z>=9),P=ll=>map.latLngToLayerPoint(ll),o0=map.containerPointToLayerPoint([0,0]),sz=map.getSize(),vp=[o0.x+4,o0.y+4,o0.x+sz.x-4,o0.y+sz.y-4];
+ const bate=b=>cx.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);
+ const vis=daAba().filter(o=>o.ll&&ver[o.st]),me=vis.filter(o=>o.e).sort((a,b)=>(b.st=='t')-(a.st=='t')),ativos=vis.filter(o=>!o.e&&o.st!='l');
+ for(const o of ativos){const p=P(o.ll);cx.push([p.x-15,p.y-15,p.x+15,p.y+15])}
+ const poe=(t,ll,cls,dirs,bold,zi)=>{cv.font=(bold?'800':'400')+' 13px Overpass,sans-serif';const w=cv.measureText(t).width+(bold?16:4),h=22,p=P(ll);
+  for(const[dx,dy]of dirs){const x=p.x+(dx<0?-w-(-dx):dx>0?dx:-w/2),y=p.y+(dy<0?dy-h:dy>0?dy:-h/2),b=[x,y,x+w,y+h];if(bate(b)||(zi>0&&(x<vp[0]||y<vp[1]||x+w>vp[2]||y+h>vp[3])&&map.getBounds().contains(ll)))continue;cx.push(b);
+   L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:zi,icon:L.divIcon({className:'lb '+cls,html:`<i>${esc(t)}</i>`,iconSize:[w,h],iconAnchor:[p.x-x,p.y-y]})}).addTo(lbs);return}};
+ const D=[[20,0],[-20,0],[0,18],[0,-18],[16,18],[-16,18],[16,-18],[-16,-18]];
+ if(pnq=='d'){const f=rota.pernas,u=f[f.length-1][1],[a,b]=rota.n.split(' → ');poe('Saída: '+a,f[0][1][0],'rtl',D,1,5000);poe('Chegada: '+b,u[u.length-1],'rtl',D,1,5000);for(const q of f){const m=q[1],i=m.length>>1;poe(q[0],m.length==2?[(m[0][0]+m[1][0])/2,(m[0][1]+m[1][1])/2]:m[i],'rtl',D,1,4500)}}
+ for(const o of ativos)poe(o.rod+' km '+o.km,o.ll,o.st=='t'?'pt':'pt pp',D,1,4000);
+ for(const o of vis)if(o.st=='l'){const p=P(o.ll);cx.push([p.x-9,p.y-9,p.x+9,p.y+9])}
+ for(const o of me){const p=P(o.ll);cx.push([p.x-11,p.y-11,p.x+11,p.y+11])}
+ if(aba=='e')for(const o of me)if(o.st!='a')poe(o.rod+(o.km?' km '+o.km:''),o.ll,o.st=='t'?'pt':'pt pp',D,1,4000);
+ CID.forEach((c,i)=>{if(i<(z<6.6?8:z<7.6?16:99))poe(c[0],[c[1],c[2]],'cid',[[0,6],[0,-6],[8,0],[-8,0]],0,-900)});
+ if(z>=9)DIST.forEach(c=>poe(c[0],[c[1],c[2]],'cid dst',[[0,6],[0,-6],[8,0],[-8,0]],0,-950));
+ esc_.forEach(([r,ll,c])=>(c=='sbr'?sel.f:sel.e)&&(c=='sbr'||z>=7.8||EST.some(e=>e[0]==r))&&poe(r,ll,c,[[0,0]],1,-800))}
+map.on('moveend',()=>dados&&rotulos());
+const cel=()=>innerWidth<=700,folga=()=>{const a=!$('pn').hidden;return{paddingTopLeft:[24,$('top').offsetHeight+24],paddingBottomRight:[a&&!cel()?400:24,a&&cel()?$('pn').offsetHeight+20:24]}};
+function enquadra(){const a=pnq=='d'?rota.pernas.flatMap(p=>p[1]):daAba().filter(o=>o.ll&&o.st!='l').map(o=>o.ll);
+ if(a.length)map.fitBounds(L.latLngBounds(a).pad(.12),{animate:false,maxZoom:10,...folga()});else map.fitBounds(uf.getBounds(),{animate:false})}
+function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.filter(o=>o.st==s).length,T=n('t'),P=n('p');
+ $('mapa').classList.toggle('so-f',!sel.e);$('mapa').classList.toggle('so-e',!sel.f);
+ $('abas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',sel[b.dataset.a]));
+ const on={f:'nas BRs de MS',e:'nas rodovias estaduais',x:'nas rodovias de MS'}[aba];
+ $('tit').textContent=aba=='n'?sel.d?'Desvios em MS':'Rodovias de MS':T?`${T} ${T>1?'bloqueios totais':'bloqueio total'} ${on}`:P?`Restrições ${on}`:`Nenhum bloqueio ${on}`;
+ const hf='PRF, '+(dados.hora||'sem data identificada'),he='BPMRv e Agesul, 21/12/2026 às 7h';
+ $('hora').textContent={f:hf,e:he,x:hf+'. MSs às 7h',n:sel.d?'PM Rodoviária e PRF, até 21/12':'Nenhuma rodovia selecionada'}[aba]+'.';
+ [...$('leg').children].forEach(s=>s.hidden=!!s.dataset.l&&(s.dataset.l=='d'?!sel.d:!s.dataset.l.includes(aba)));
+ $('sit').hidden=aba=='n';
+ const bt=(f,on,t,q)=>`<button data-f="${f}" aria-pressed="${on}">${t} (${q})</button>`;
+ $('fil').innerHTML=bt('todos',tudo(),'Todos',ABA[aba].reduce((q,s)=>q+n(s),0))+ABA[aba].map(s=>bt(s,!tudo()&&ver[s],CURTO[s],n(s))).join('');
+ if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'')}
+let pnq='',infoAberta=true;
+function painel(q){pnq=q;$('pn').hidden=!q;$('pn').className=q;$('inf').setAttribute('aria-expanded',q=='i');$('rts').setAttribute('aria-expanded',q=='d');if(!q)return;$('pnt').textContent=q=='d'?'Rotas alternativas':'Informações';
+ if(q=='d')$('lista').innerHTML='<p class="nota" style="margin-bottom:10px">Toque em um trajeto para ver o caminho no mapa.</p>'+listaRotas();else $('lista').replaceChildren($('sobre').content.cloneNode(true));$('pn').scrollTop=0}
+function carrega(t,p){const d=ler(t);if(!d.its.length)return false;d.its.forEach((o,i)=>o.id='f'+i);dados=d;padrao=p;
+ if(p){const x=d.its.find(o=>o.km=='105');if(x)x.aviso='O boletim se contradiz: aqui diz que os km 117 e 118 seguem interditados, mas o item do km 117 informa liberação total. Confirme no 191.'}
+ pinta();enquadra();desenha();return true}
+$('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;sel[a]=!sel[a];map.closePopup();pinta();
+ if(aba!='n'&&!ABA[aba].some(s=>ver[s])&&Object.values(ver).some(Boolean)){todos(true);pinta()}
+ if(a=='d'&&sel.d)painel('d');desenha()};
+$('rts').onclick=()=>{if(pnq=='d')painel(infoAberta?'i':'');else{sel.d=true;pinta();painel('d')}desenha()};
+const todos=v=>{for(const k in ver)ver[k]=v};
+$('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ if(f=='todos')todos(!tudo());else if(tudo()){todos(false);ver[f]=true}else{ver[f]=!ver[f];if(tudo())todos(true)}
+ map.closePopup();pinta();desenha();$('fil').querySelector(`[data-f=${f}]`).focus()};
+const lgc=L.control({position:'bottomleft'});lgc.onAdd=()=>{const e=$('lg');L.DomEvent.disableClickPropagation(e);L.DomEvent.disableScrollPropagation(e);return e};lgc.addTo(map);if(cel())$('lgd').open=false;
+$('mapa').addEventListener('click',e=>{const q=e.target.closest('[data-rota]');if(q)vaiRota(q.dataset.rota)});
+$('lista').onclick=e=>{const q=e.target.closest('[data-rota]');if(q)vaiRota(q.dataset.rota)};
+$('inf').onclick=()=>{infoAberta=pnq!='i';painel(infoAberta?'i':'');desenha()};
+$('fecha').onclick=()=>{if(pnq=='i')infoAberta=false;painel('');desenha()};
+map.on('popupopen',()=>{if(cel()&&pnq){if(pnq=='i')infoAberta=false;painel('');rotulos()}});
+painel('i');
+map.setView([-21.5,-55],7);
+try{localStorage.removeItem('prf-boletim')}catch{}
+carrega(PADRAO,true);
+document.fonts?.ready.then(()=>rotulos());
+addEventListener('resize',()=>{map.invalidateSize()});
+}</script></body></html>
