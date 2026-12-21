@@ -24,7 +24,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 .uf{fill:var(--terra);fill-opacity:1;stroke:var(--br);stroke-width:1.5;stroke-opacity:.5}
 .mu{fill:none;stroke:var(--div);stroke-width:1}
 .urb{fill:var(--urb);fill-opacity:1;stroke:var(--urbl);stroke-width:1.2}.perto .sede{display:none}.dst i{color:var(--sub);font-size:13px}.sede{fill:var(--terra);fill-opacity:1;stroke:var(--ink);stroke-width:1.6}
-.rio{stroke:var(--rio);stroke-width:1.1;fill:none}.rig{stroke-width:2.2}.lrio i{color:var(--rion);font-style:italic!important;text-shadow:0 0 3px var(--terra),0 0 3px var(--terra)}
+.rio{stroke:var(--rio);stroke-width:1.1;fill:none}.rig{stroke-width:2.2}.crr{stroke:var(--rio);stroke-width:.9;fill:none;stroke-opacity:.85}.lcr i{font-size:12px}.lrio i{color:var(--rion);font-style:italic!important;text-shadow:0 0 3px var(--terra),0 0 3px var(--terra)}
 .vbr{stroke:var(--br);stroke-width:3;fill:none}.vms{stroke:var(--ms);stroke-width:1.8;fill:none}.ter{stroke-width:1;stroke-opacity:.6}.so-e .vms{stroke-width:2.4}.so-e .ter{stroke-width:1.3}
 .trt{stroke:var(--tot);stroke-width:7.5;fill:none}.trp{stroke:var(--par);stroke-width:6.5;fill:none}.trl{stroke:var(--lib);stroke-width:6;fill:none}.trc{stroke:var(--papel);stroke-width:10;fill:none}.trg{stroke-width:12}.trk{stroke:#3a2c00;stroke-width:9.5}.toq{stroke:#000;stroke-opacity:0;stroke-width:22;fill:none;cursor:pointer}
 .so-f .vms,.so-e .vbr{display:none}
@@ -65,6 +65,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 <span data-l="fx"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="trl"/></svg>Trecho liberado</span>
 <span data-l="ex"><svg viewBox="0 0 34 16" style="height:16px"><path d="M17 1.500 23.500 8 17 14.500 10.500 8z" fill="var(--terra)" stroke="var(--ms)" stroke-width="1.8"/></svg>Atenção ou sem detalhe</span>
 <span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="rio rig"/></svg>Rio</span>
+<span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="crr"/></svg>Córrego (aparece de perto)</span>
 <span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="mu"/></svg>Limite de município</span>
 <span><svg viewBox="0 0 34 14" style="height:14px"><rect x="7" y="1" width="20" height="12" rx="3" class="urb"/></svg>Área urbana</span>
 </div></details><p>Desenvolvido por <b>Jhonnatan Bezerra</b><span id="vis" hidden></span></p></div>
@@ -116,8 +117,8 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <p class="av">Este mapa não é um canal oficial e os dados mudam em horas. Antes de viajar, confirme com a PRF (191) ou com a Polícia Militar Rodoviária (198).</p>
 <p><b>De quando são os dados.</b> BRs: boletim da PRF de 21/12/2026, às 13h30. MSs: BPMRv e Agesul, 21/12/2026, às 7h.</p>
 <p><b>Rodovias estaduais.</b> Pontes ficam no lugar mapeado. Onde o boletim só diz o trecho, o ponto é ilustrativo: toque nele para ver a precisão. A notícia soma 23 interdições totais, mas só 17 itens deixam isso claro.</p>
-<p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, com base em acidentes que a PRF registrou com GPS. A margem costuma ser de 1 a 2 km, maior em trechos com poucos registros.</p>
-<p>Rodovias MS, pontes e rios do sul do estado: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
+<p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, sobre o traçado do OpenStreetMap, com base em acidentes que a PRF registrou com GPS. Nas pontes conferidas, a diferença ficou entre 50 m e 1 km.</p>
+<p>Traçado das rodovias, pontes, rios e córregos: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
 <p>Fontes: boletim da PRF, <a href="https://correiodoestado.com.br/cidades/2026/12/21/mato-grosso-do-sul-tem-39-pontos-de-interdicao-em-rodovias-estaduais-e-federais.html">Correio do Estado com dados do BPMRv e da Agesul</a>, dados abertos da PRF, Natural Earth e IBGE (áreas urbanas do Censo 2022, via geobr/Ipea). Desvios: <a href="https://www.opantaneiro.com.br/geral/2026/12/21/pm-rodoviaria-indica-rotas-alternativas-para-trajetos-bloqueados-em-ms.html">O Pantaneiro</a>, <a href="https://www.campograndenews.com.br/cidades/interior/ponte-sobre-rio-dourados-segue-interditada-e-prf-indica-3-rotas-de-desvio">Campo Grande News</a> e <a href="https://acritica.net/cidades/chuvas-deixam-tres-trechos-de-rodovias-interditados-na-regiao-de-caarapo-veja-rotas-alternativas/">A Crítica</a>.</p>
 </div></template></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -188,7 +189,7 @@ const ROTAS=[
 {id:'r2',n:'Dourados → Ponta Porã',sit:'c',meta:'Distância total não informada',evita:['BR-463',28],usa:[['463',0,7]],
  pernas:[['BR-463',[cid('Dourados'),...sg(463,1,7)],1],['MS-379',[...RT.a,...RT.e],1],['Trecho a confirmar',[cid('Laguna Carapã'),SP]],['Sanga Puitã',[SP,cid('Ponta Porã')]]],
  passos:['Saia de Dourados pela BR-463 e, no km 7, vire à esquerda na MS-379.','Siga até Laguna Carapã.','Continue por Sanga Puitã até Ponta Porã.'],
- nota:'A PRF indicou este caminho em 18/12, no bloqueio anterior da mesma ponte. Não achei confirmação depois que ela fechou de novo: ligue no 191 antes de ir. Também não foi informado por qual estrada seguir de Laguna Carapã a Sanga Puitã, por isso ali a linha é reta. A PRF também citou uma opção mais curta, pela MS-379 e uma estrada recém-asfaltada (menos de 20 km a mais), e outra por Itahum e Nova Itamarati (90 km a mais). Evite esta última: a ponte da MS-164 no km 65, na região de Itamarati, cedeu (BPMRv, 21/12 à tarde).'},
+ nota:'A PRF indicou este caminho em 18/12, no bloqueio anterior da mesma ponte. Não achei confirmação depois que ela fechou de novo: ligue no 191 antes de ir. Também não foi informado por qual estrada seguir de Laguna Carapã a Sanga Puitã, por isso ali a linha é reta. A PRF também citou uma opção mais curta, pela MS-379 e uma estrada recém-asfaltada (menos de 20 km a mais), e outra por Itahum e Nova Itamarati (90 km a mais). Evite esta última sem confirmar: a MS-164 está bloqueada na região de Itamarati.'},
 {id:'r3',n:'Jardim → Porto Murtinho',sit:'r',meta:'Só do amanhecer às 18h',evita:['BR-267',624.5],usa:[['267',482.0,683]],
  pernas:[['BR-267',sg(267,482.0,683),1]],
  passos:['Siga pela BR-267. No km 624,5 há um desvio ao lado, sobre o Córrego São Paulo.','Passe devagar e mantenha distância: há água e pedras soltas na pista.','Se chover e o córrego subir, o Exército fecha a passagem na hora.'],
@@ -215,6 +216,9 @@ const rend=L.svg({padding:.5}),ln=(p,c)=>L.polyline(p,{className:c,renderer:rend
 const uf=L.polygon(UF.map(r=>[r]),{className:'uf',renderer:rend,interactive:false}).addTo(map);
 MUN.forEach(r=>L.polygon(r,{className:'mu',renderer:rend,interactive:false}).addTo(map));
 RIOS.forEach(([n,g,l])=>ln(l,'rio'+(g?' rig':'')).addTo(map));
+/* córregos: só aparecem de perto, para não pesar nem poluir o mapa */
+const crr=L.layerGroup();CORR.forEach(([n,l])=>ln(l,'crr').addTo(crr));
+const crrVer=()=>{const z=map.getZoom()>=9.5;if(z!=map.hasLayer(crr))z?crr.addTo(map):crr.remove()};map.on('zoomend',crrVer);
 for(const n in URB)URB[n].forEach(a=>L.polygon(a,{className:'urb',renderer:rend,interactive:false}).addTo(map));
 MS_REAL.forEach(([r,p,t])=>ln(p,r.startsWith('BR')?'vbr':t==1?'vms':'vms ter').addTo(map));
 const esc_=[];
@@ -274,6 +278,7 @@ function rotulos(){lbs.clearLayers();const cx=[],z=map.getZoom(),_=$('mapa').cla
  CID.forEach((c,i)=>{if(i<(z<6.6?8:z<7.6?16:99))poe(c[0],[c[1],c[2]],'cid',[[0,6],[0,-6],[8,0],[-8,0]],0,-900)});
  if(z>=9)DIST.forEach(c=>poe(c[0],[c[1],c[2]],'cid dst',[[0,6],[0,-6],[8,0],[-8,0]],0,-950));
  if(z>=8){const ja={};RIOS.forEach(([n,g,l])=>{if(!n||(!g&&z<9.2)||(ja[n]=ja[n]||0)>=(z>=10?4:2))return;const v=l.filter(q=>map.getBounds().contains(q));if(v.length<4)return;ja[n]++;poe(n,v[v.length>>1],'lrio',[[6,0],[0,6],[-6,0],[0,-6]],0,-960)})}
+ if(z>=11){const b=map.getBounds(),ja={};CORR.forEach(([n,l])=>{if(!n||ja[n])return;const v=l.filter(q=>b.contains(q));if(v.length<3)return;ja[n]=1;poe(n,v[v.length>>1],'lrio lcr',[[6,0],[0,6],[-6,0],[0,-6]],0,-970)})}
  esc_.forEach(([r,ll,c])=>(c=='sbr'?sel.f:sel.e)&&(c=='sbr'||z>=7.8||EST.some(e=>e[0]==r))&&poe(r,ll,c,[[0,0]],1,-800))}
 map.on('moveend',()=>dados&&rotulos());
 const cel=()=>innerWidth<=700,folga=()=>{const a=!$('pn').hidden;return{paddingTopLeft:[24,$('top').offsetHeight+24],paddingBottomRight:[a&&!cel()?400:24,a&&cel()?$('pn').offsetHeight+20:24]}};
