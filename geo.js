@@ -35,8 +35,10 @@ const EST=[
 ["MS-289","5","Amambai – Juti, Córrego Pontei","t","Pista rompida em três bueiros","",[-23.1506,-55.1886],"k"],
 ["MS-290","","Estrada da Balsinha, Itaquiraí, Rio Amambai","t","Água sobre a ponte","Sem desvio",[-23.1129,-54.2814],"x"],
 ["MS-290","28","Naviraí – MS-180","t","Aterro rompido junto à galeria tripla","",[-23.1881,-54.4034],"k"],
+["MS-295","124","Paranhos","p","Veículos pesados proibidos","",[-23.6034,-55.1745],"t"],
 ["MS-382","","Perto do trevo Lar, Ponta Porã","t","Erosão levou parte da pista e do acostamento","",[-21.9808,-55.7433],"t"],
 ["MS-384","5","MS-164 – Antônio João, Córrego Oroite","t","Drenagem rompida","",[-22.307,-55.7602],"k"],
+["MS-384","8","MS-164 – Antônio João","t","Rompimento de pista e aterro","",[-22.2978,-55.7874],"k"],
 ["MS-386","73,8","Amambai – Ponta Porã","p","Desvio lateral só para leves, vans e caminhões 3/4","Desvio lateral",[-22.8192,-55.3603],"t"],
 ["MS-386","","Amambai – Iguatemi","p","Voçorocas e dois bueiros rompidos; situação não detalhada","",[-23.3364,-55.0499],"t"],
 ["MS-386","","Amambai, Córrego Morotim","p","Ponte de madeira danificada; situação não detalhada","",[-23.2267,-55.2044],"p"],
@@ -49,5 +51,5 @@ const EST=[
 ["MS-147","","Vicentina, entre Vila Rica e Três Irmãos","a","Trecho de terra com buracos e erosão","",[-22.5382,-54.4516],"t"],
 ["MS-156","","Amambai – Tacuru, perto de Tacuru","a","Erosão no aterro e tubos expostos","",[-23.4698,-55.1467],"t"],
 ["MS-180","","MS-289 – Iguatemi","a","Perda de parte da pista; tráfego liberado","",[-23.325,-54.5049],"t"],
-["MS-379","","Dourados – Laguna Carapã, Rio Dourados","t","Água cobre a ponte; interditada nos dois sentidos, sem previsão de liberação (BPMRv, 21/12 à noite)","",[-22.3597,-54.9817],"p"],
+["MS-379","73","Dourados – Laguna Carapã, Rio Dourados","t","Cabeceira da ponte rompida; interditada nos dois sentidos, sem rota alternativa (BPMRv, 22/12 às 7h)","",[-22.3597,-54.9817],"p"],
 ["MS-379","149","Laguna Carapã – Aral Moreira, Rio Guaimbé","a","Água perto de alcançar a ponte","",[-22.8271,-55.2446],"p"]];
