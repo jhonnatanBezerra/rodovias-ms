@@ -186,7 +186,11 @@ const ROTAS=[
 {id:'r4',n:'Ivinhema → Naviraí',sit:'r',meta:'Só veículos leves',usa:[],
  pernas:[['MS-141',RT.g,1]],
  passos:['Km 100, perto da Usina Adecoagro: desvio pelo canavial.','Km 125, na Ponte Preta: meia pista, veículos pesados proibidos.','Km 139,2, perto de Sete Placas: desvio de 5 km pelo canavial, ou 75 km pela MS-283 até Novo Horizonte do Sul.'],
- nota:'Informado pela PM Rodoviária em 21/12, às 7h.'}];
+ nota:'Informado pela PM Rodoviária em 21/12, às 7h.'},
+{id:'r5',n:'MS-141, antes do km 139,2 → MS-141, depois do km 139,2',sit:'c',meta:'Cerca de 5 km pelo canavial',evita:['MS-141',139.2],usa:[],
+ pernas:[['Canavial',[[-22.6624,-54.0445],[-22.668,-54.06],[-22.6812,-54.0618],[-22.6812,-54.0458]],0]],
+ passos:['No MS-141, entre a Ponte Preta e Sete Placas, saia para o oeste pelo canavial.','Contorne o trecho rompido no bueiro triplo do km 139,2 e volte ao MS-141 ao sul do rompimento.','Estrada de terra: com chuva, pode ficar intransitável.'],
+ nota:'A PM Rodoviária cita um desvio de 5 km pelo canavial. O traçado no mapa só ilustra o desvio e ainda não foi confirmado: confirme antes de passar.'}];
 const RSIT={s:'Desvio oficial',c:'A confirmar',r:'Passa com restrição'};
 const SEM=[['Itaquiraí → Paraná, pela BR-487','A MS-489 só atende veículos leves e tráfego local. A PRF informa a BR-163 liberada no sentido Guaíra, mas o boletim se contradiz sobre os km 117 e 118: confirme no 191.'],
 ['Ponta Porã → Antônio João','MS-384 rompida no km 5.'],['Ponta Porã → Bonito','O caminho principal passa pelo mesmo ponto da MS-384.'],['Bela Vista → Dourados','O caminho principal também passa pela MS-384.'],['Batayporã → Dourados','BR-376 fechada no km 26,3.'],
@@ -290,7 +294,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'')}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-22T08:37:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-22T11:21:00-04:00');
 const HORA_MS=Date.parse('2026-12-22T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
