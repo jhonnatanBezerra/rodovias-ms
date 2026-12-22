@@ -13,7 +13,7 @@ const CORR=[["",[[-23.21,-55.0123],[-23.214,-55.0197],[-23.2147,-55.0268],[-23.2
 const EST=[
 ["MS-134","","Batayporã – Porto São José","p","Trecho de terra alagado; só passam caminhonetes","",[-22.4619,-53.1002],"t"],
 ["MS-141","53","Angélica – acesso à BR-267","t","Cheia cobre a ponte do Rio Ivinhema e os acessos","",[-22.0482,-53.6912],"x"],
-["MS-141","100","Ivinhema – Naviraí, Usina Adecoagro","p","Obra de galeria, com desvio","Pelo canavial",[-22.3756,-53.868],"k"],
+["MS-141","100","Ivinhema – Naviraí, acesso a Novo Horizonte do Sul","t","Interditada; obras emergenciais","Pelo canavial",[-22.3756,-53.868],"k"],
 ["MS-141","125","Ponte Preta, Rio Guiraí","p","Meia pista; veículos pesados proibidos","",[-22.5466,-54.0252],"x"],
 ["MS-141","139,2","Ivinhema – Naviraí, Sete Placas","t","Pista rompida em bueiro triplo","5 km pelo canavial ou 75 km pela MS-283 até Novo Horizonte do Sul",[-22.6724,-54.045],"k"],
 ["MS-145","118 a 131","Jateí, da BR-376 a Nova Esperança","t","Erosões na pista e na lateral","Sem desvio",[-22.5495,-54.2917],"k"],
