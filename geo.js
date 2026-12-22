@@ -19,7 +19,7 @@ const EST=[
 ["MS-145","118 a 131","Jateí, da BR-376 a Nova Esperança","t","Erosões na pista e na lateral","Sem desvio",[-22.5495,-54.2917],"k"],
 ["MS-145","","Jateí – Naviraí, Rio Laranjaí","t","Ponte de madeira deslocada e cabeceira erodida","Sem desvio",[-22.8655,-54.2228],"x"],
 ["MS-145","","Jateí – Naviraí, após o Rio Laranjaí","t","Aterro da cabeceira rompido","Sem desvio",[-22.8452,-54.2132],"t"],
-["MS-156","104","Dourados – MS-278, Porto Cambira","t","Rio Dourados cobre o acesso à ponte","MS-379, MS-378 e MS-278 até Nova América e BR-163",[-22.4298,-54.696],"x"],
+["MS-156","104","Dourados – MS-278, Porto Cambira","t","Rio Dourados cobre o acesso à ponte","",[-22.4298,-54.696],"x"],
 ["MS-156","10","Amambai, sentido Tacuru","p","Erosão na borda; pare e siga","",[-23.1909,-55.2097],"k"],
 ["MS-156","20","Amambai, sentido Tacuru","p","Enxurrada e erosão lateral; pare e siga","",[-23.2741,-55.1814],"k"],
 ["MS-160","","Tacuru – Sete Quedas, Rio Iguatemi","p","Obra na ponte; pare e siga","",[-23.893,-54.998],"x"],
@@ -49,4 +49,5 @@ const EST=[
 ["MS-147","","Vicentina, entre Vila Rica e Três Irmãos","a","Trecho de terra com buracos e erosão","",[-22.5382,-54.4516],"t"],
 ["MS-156","","Amambai – Tacuru, perto de Tacuru","a","Erosão no aterro e tubos expostos","",[-23.4698,-55.1467],"t"],
 ["MS-180","","MS-289 – Iguatemi","a","Perda de parte da pista; tráfego liberado","",[-23.325,-54.5049],"t"],
+["MS-379","","Dourados – Laguna Carapã, Rio Dourados","t","Água cobre a ponte; interditada nos dois sentidos, sem previsão de liberação (BPMRv, 21/12 à noite)","",[-22.3597,-54.9817],"p"],
 ["MS-379","149","Laguna Carapã – Aral Moreira, Rio Guaimbé","a","Água perto de alcançar a ponte","",[-22.8271,-55.2446],"p"]];
