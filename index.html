@@ -95,7 +95,8 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 .fim{display:grid;gap:9px;font-size:14.5px}.fim a{color:inherit}
 @media(max-width:700px){#top{left:8px;right:8px;top:8px;max-width:none}.fil{gap:2px 5px}.fil button{padding:5px 4px 3px;font-size:12.5px;min-height:36px}.fil button+button::before{left:-3px}.rot,#abas span{display:none}h1{font-size:15.5px}#top{padding:7px 8px 8px}.fil{margin-top:6px}#pn{top:auto;bottom:0;left:0;right:0;width:auto;max-height:46%;border-radius:12px 12px 0 0}#pn.i{max-height:30%}}
 #fab,#cam,#msg{display:none}
-@media(max-width:700px){.bts,#lg,.leaflet-control-zoom{display:none!important}#top{right:66px}#top .velho{margin-top:5px;padding:3px 8px;font-size:12px}
+@media(max-width:700px){.bts,#lg,.leaflet-control-zoom{display:none!important}#top{right:auto;width:max-content;max-width:calc(100% - 82px);padding:6px 12px 4px;border-radius:999px}#top #tit,#top #hora,#top #velho{display:none!important}#top .cab{display:block}#top .atu{font-size:13.5px;font-weight:700}
+#camh{margin:0 0 6px}#camh b{display:block;font-size:16px;font-weight:800}#camh .hora{margin-top:2px}#camh .velho{margin-top:8px}
 #fab{display:flex;flex-direction:column;gap:10px;position:absolute;z-index:550;right:8px;top:8px}
 #fab button{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;display:grid;place-items:center;background:var(--papel);box-shadow:0 1px 6px #0004}
 #fab button[aria-pressed=true]{background:var(--ink);color:var(--papel);border-color:var(--ink)}#fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -110,7 +111,7 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <div class="fil" id="abas" role="group" aria-label="O que mostrar no mapa"><button data-a="f">Federais<span> (BR)</span></button><button data-a="e">Estaduais<span> (MS)</span></button><button data-a="d">Desvios</button></div>
 <div id="sit"><p class="rot">Situação</p><div class="fil" id="fil" role="group" aria-label="Alertas mostrados no mapa"></div></div></div></div>
 <nav id="fab" aria-label="Opções do mapa"><button data-q="c" aria-pressed="false" aria-label="Rodovias e filtros" title="Rodovias e filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 12.5 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></button><button data-q="l" aria-pressed="false" aria-label="Legenda" title="Legenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6h2.5M3.5 12h2.5M3.5 18h2.5" stroke-width="3"/></svg></button><button data-q="d" aria-pressed="false" aria-label="Rotas alternativas" title="Rotas alternativas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></button><button id="eu" aria-label="Minha localização" title="Minha localização"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button data-q="i" aria-pressed="false" aria-label="Informações" title="Informações"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg></button></nav><p id="msg" role="status" hidden></p>
-<section id="pn" aria-labelledby="pnt" hidden><div class="pt0"><h2 id="pnt"></h2><button id="fecha">Fechar</button></div><div id="cam"></div><div id="lista"></div></section>
+<section id="pn" aria-labelledby="pnt" hidden><div class="pt0"><h2 id="pnt"></h2><button id="fecha">Fechar</button></div><div id="cam"><div id="camh"></div></div><div id="lista"></div></section>
 <style>
 #av0{border:0;border-radius:14px;padding:22px 22px 20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--papel);color:var(--ink);box-shadow:0 10px 40px #0007}
 #av0::backdrop{background:#0c171b99}
@@ -301,7 +302,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  $('sit').hidden=aba=='n';velho();
  const bt=(f,on,t,q)=>`<button data-f="${f}" aria-pressed="${on}">${t} (${q})</button>`;
  $('fil').innerHTML=bt('todos',tudo(),'Todos',ABA[aba].reduce((q,s)=>q+n(s),0))+ABA[aba].map(s=>bt(s,!tudo()&&ver[s],CURTO[s],n(s))).join('');
- if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda()}
+ if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
 const ATUALIZADO=Date.parse('2026-12-23T08:39:00-04:00');
@@ -309,19 +310,20 @@ const HORA_MS=Date.parse('2026-12-22T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
  const r=m<1?'agora mesmo':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`+(m%60&&m<600?` ${m%60} min`:''):`há ${Math.floor(m/1440)} dia${m>=2880?'s':''}`;
- const t=`Mapa atualizado em ${dia} às ${hh} (${r})`;$('atu').textContent=t;const a=$('av0a');if(a)a.textContent=`${dia} às ${hh} (${r})`}
+ const t=cel()?`Atualizado ${r}`:`Mapa atualizado em ${dia} às ${hh} (${r})`;$('atu').textContent=t;$('atu').title=`Mapa atualizado em ${dia} às ${hh}`;const a=$('av0a');if(a)a.textContent=`${dia} às ${hh} (${r})`}
 function velho(){atu();const br=horaBR(),v=[[sel.f,'BRs',br],[sel.e,'MSs',HORA_MS],[sel.d,'desvios',HORA_MS]].filter(x=>x[0]&&!(Date.now()-x[2]<12*36e5)),e=$('velho');e.hidden=!v.length;if(!v.length)return;
  const n=v.map(x=>x[1]),l=n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0];
  const t=cel()?`${l[0].toUpperCase()+l.slice(1)} com mais de 12 h. Confirme no 191 ou 198.`:`Dados com mais de 12 horas: ${l}. A situação pode ter mudado. Confirme no 191 ou 198 antes de sair.`;if(e.textContent!=t)e.textContent=t}
-setInterval(()=>dados&&velho(),6e4);
+setInterval(()=>{if(dados){velho();cabCel()}},6e4);
 /* aviso ao abrir o site */
 function avisoInicial(){const v=[['BRs',horaBR()],['MSs e desvios',HORA_MS]].filter(x=>!(Date.now()-x[1]<12*36e5)).map(x=>x[0]),e=$('av0v');
  e.hidden=!v.length;e.textContent=v.length==2?'Os dados deste mapa têm mais de 12 horas. A situação pode ter mudado.':`Os dados de ${v[0]} têm mais de 12 horas. A situação pode ter mudado.`;
  atu();$('av0b').textContent='PRF, '+(dados.hora||'sem data identificada');const d=$('av0');$('av0k').onclick=()=>d.close();d.onclick=q=>{if(q.target==d)d.close()};if(d.showModal)d.showModal();else d.setAttribute('open','')}
 let pnq='',infoAberta=true;
+function cabCel(){const v=$('velho');$('camh').innerHTML=`<b>${esc($('tit').textContent)}</b><p class="hora">${esc($('atu').title)}. ${esc($('hora').textContent)}</p>${v.hidden?'':`<p class="av velho">${esc(v.textContent)}</p>`}`}
 function legenda(){$('lista').innerHTML=`<div class="legm">${$('leg').innerHTML}</div><div class="legc">${$('lg').querySelector('p').innerHTML}</div>`}
 function painel(q){pnq=q;$('pn').hidden=!q;$('pn').className=q;$('inf').setAttribute('aria-expanded',q=='i');$('rts').setAttribute('aria-expanded',q=='d');$('fab').querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));if(!q)return;$('pnt').textContent={d:'Rotas alternativas',i:'Informações',c:'Rodovias e filtros',l:'Legenda'}[q];
- if(q=='c')$('lista').replaceChildren();else if(q=='l')legenda();else if(q=='d')$('lista').innerHTML='<p class="nota" style="margin-bottom:10px">Toque em um trajeto para ver o caminho no mapa.</p>'+listaRotas();else $('lista').replaceChildren($('sobre').content.cloneNode(true));$('pn').scrollTop=0}
+ if(q=='c'){$('lista').replaceChildren();cabCel()}else if(q=='l')legenda();else if(q=='d')$('lista').innerHTML='<p class="nota" style="margin-bottom:10px">Toque em um trajeto para ver o caminho no mapa.</p>'+listaRotas();else $('lista').replaceChildren($('sobre').content.cloneNode(true));$('pn').scrollTop=0}
 function carrega(t,p){const d=ler(t);if(!d.its.length)return false;d.its.forEach((o,i)=>o.id='f'+i);dados=d;padrao=p;
  if(p){const x=d.its.find(o=>o.km=='105');if(x)x.aviso='O boletim se contradiz: aqui diz que os km 117 e 118 seguem interditados, mas o item do km 117 informa liberação total. Confirme no 191.'}
  pinta();enquadra();desenha();return true}
