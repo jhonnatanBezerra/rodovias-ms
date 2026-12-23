@@ -93,9 +93,11 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 .rt strong{display:block;font-size:17px;font-weight:800}.rt[data-on] strong{color:var(--rota)}.rt ol{margin:0 0 10px;padding-left:22px;font-size:15px}.rt li,.rt li:first-child{border:0;padding:3px 0}.rt .nota{margin-bottom:10px}
 .vd{border-color:var(--rota);color:var(--rota)}
 .fim{display:grid;gap:9px;font-size:14.5px}.fim a{color:inherit}
-@media(max-width:700px){#top{left:8px;right:8px;top:8px;max-width:none}.fil{gap:2px 5px}.fil button{padding:5px 4px 3px;font-size:12.5px;min-height:36px}.fil button+button::before{left:-3px}.rot,#abas span{display:none}h1{font-size:15.5px}#top{padding:7px 8px 8px}.fil{margin-top:6px}#pn{top:auto;bottom:0;left:0;right:0;width:auto;max-height:46%;border-radius:12px 12px 0 0}#pn.i{max-height:30%}}
+@media all{#top{left:8px;right:8px;top:8px;max-width:none}.fil{gap:2px 5px}.fil button{padding:5px 4px 3px;font-size:12.5px;min-height:36px}.fil button+button::before{left:-3px}.rot,#abas span{display:none}h1{font-size:15.5px}#top{padding:7px 8px 8px}.fil{margin-top:6px}#pn{top:auto;bottom:0;left:0;right:0;width:auto;max-height:46%;border-radius:12px 12px 0 0}#pn.i{max-height:30%}}
 #fab,#cam,#msg{display:none}
-@media(max-width:700px){.bts,#lg,.leaflet-control-zoom{display:none!important}#top{right:auto;width:max-content;max-width:calc(100% - 82px);padding:6px 12px 4px;border-radius:999px}#top #tit,#top #hora,#top #velho{display:none!important}#top .cab{display:block}#top .atu{font-size:13.5px;font-weight:700}
+@media(max-width:700px){.leaflet-control-zoom{display:none}}
+@media(min-width:701px){#pn,#pn.i{left:auto;right:66px;top:8px;bottom:auto;width:390px;max-height:calc(100% - 16px);border-radius:10px}}
+@media all{.bts,#lg{display:none!important}#top{right:auto;width:max-content;max-width:calc(100% - 82px);padding:6px 12px 4px;border-radius:999px}#top #tit,#top #hora,#top #velho{display:none!important}#top .cab{display:block}#top .atu{font-size:13.5px;font-weight:700}
 #camh{margin:0 0 6px}#camh b{display:block;font-size:16px;font-weight:800}#camh .hora{margin-top:2px}#camh .velho{margin-top:8px}
 #fab{display:flex;flex-direction:column;gap:10px;position:absolute;z-index:550;right:8px;top:8px}
 #fab button{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;display:grid;place-items:center;background:var(--papel);box-shadow:0 1px 6px #0004}
@@ -103,14 +105,18 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 #pn.c #cam{display:block}#cam .rot{display:block;margin-top:4px}#cam #abas span{display:inline}#cam .fil button{min-height:42px;font-size:14px}
 #msg{display:block;position:absolute;z-index:700;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--papel);border-radius:8px;padding:8px 14px 6px;font-size:14px}#msg[hidden]{display:none}}
 .legm{display:grid;gap:7px;font-size:15px}.legm span{display:flex;gap:10px;align-items:center}.legm svg{width:34px;height:10px;flex:none}.legm .mu{stroke-width:2}.legc{margin-top:14px;padding-top:8px;border-top:1px solid var(--linha);font-size:13px;color:var(--sub)}.legc span{display:block}
+#cl{display:grid;gap:10px}#cl label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:15px;border:1px solid var(--linha);border-radius:8px;padding:6px 12px}#cl input{width:20px;height:20px;accent-color:var(--rota)}#cl small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.chv{display:flex;flex-wrap:wrap;gap:6px}.chv span{background:light-dark(#dbe9ff,#18345c);color:light-dark(#0f3a80,#bcd6ff);border-radius:999px;padding:3px 10px 1px;font-size:14px;font-weight:600}
+.gota svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1.5px #0006)}.gl i{font-weight:800;background:#1d6bff;color:#fff;border-radius:4px;padding:1px 6px 0;font-size:12px}
+.leaflet-nuvem-pane{pointer-events:none}.leaflet-radar-pane{pointer-events:none}
 .eu{fill:#1d6bff;stroke:#fff;stroke-width:3}.eua{fill:#1d6bff;fill-opacity:.12;stroke:#1d6bff;stroke-opacity:.4;stroke-width:1}
 </style>
-<div id="top"><div class="cab"><div><h1 id="tit">Bloqueios nas rodovias federais de MS</h1><p class="hora atu" id="atu"></p><p class="hora" id="hora"></p></div><div class="bts"><button id="rts" aria-expanded="false" aria-controls="pn">Rotas</button><button id="inf" aria-expanded="true" aria-controls="pn">Informações</button></div></div>
+<div id="top"><div class="cab"><div><h1 id="tit">Bloqueios nas rodovias federais de MS</h1><p class="hora atu" id="atu"></p><p class="hora" id="hora"></p></div><div class="bts"><button id="rts" aria-expanded="false" aria-controls="pn">Rotas</button><button id="clb" aria-expanded="false" aria-controls="pn">Clima</button><button id="inf" aria-expanded="true" aria-controls="pn">Informações</button></div></div>
 <p class="av velho" id="velho" role="status" hidden></p>
 <div id="ctl"><p class="rot">Rodovias</p>
 <div class="fil" id="abas" role="group" aria-label="O que mostrar no mapa"><button data-a="f">Federais<span> (BR)</span></button><button data-a="e">Estaduais<span> (MS)</span></button><button data-a="d">Desvios</button></div>
 <div id="sit"><p class="rot">Situação</p><div class="fil" id="fil" role="group" aria-label="Alertas mostrados no mapa"></div></div></div></div>
-<nav id="fab" aria-label="Opções do mapa"><button data-q="c" aria-pressed="false" aria-label="Rodovias e filtros" title="Rodovias e filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 12.5 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></button><button data-q="l" aria-pressed="false" aria-label="Legenda" title="Legenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6h2.5M3.5 12h2.5M3.5 18h2.5" stroke-width="3"/></svg></button><button data-q="d" aria-pressed="false" aria-label="Rotas alternativas" title="Rotas alternativas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></button><button id="eu" aria-label="Minha localização" title="Minha localização"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button data-q="i" aria-pressed="false" aria-label="Informações" title="Informações"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg></button></nav><p id="msg" role="status" hidden></p>
+<nav id="fab" aria-label="Opções do mapa"><button data-q="c" aria-pressed="false" aria-label="Rodovias e filtros" title="Rodovias e filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 12.5 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></button><button data-q="l" aria-pressed="false" aria-label="Legenda" title="Legenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6h2.5M3.5 12h2.5M3.5 18h2.5" stroke-width="3"/></svg></button><button data-q="d" aria-pressed="false" aria-label="Rotas alternativas" title="Rotas alternativas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></button><button data-q="w" aria-pressed="false" aria-label="Clima agora" title="Clima agora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 10.1 3.5 3.5 0 0 0 7 17z"/><path d="M9 20l-.8 1.6M13 20l-.8 1.6M17 20l-.8 1.6"/></svg></button><button id="eu" aria-label="Minha localização" title="Minha localização"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button data-q="i" aria-pressed="false" aria-label="Informações" title="Informações"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg></button></nav><p id="msg" role="status" hidden></p>
 <section id="pn" aria-labelledby="pnt" hidden><div class="pt0"><h2 id="pnt"></h2><button id="fecha">Fechar</button></div><div id="cam"><div id="camh"></div></div><div id="lista"></div></section>
 <style>
 #av0{border:0;border-radius:14px;padding:22px 22px 20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--papel);color:var(--ink);box-shadow:0 10px 40px #0007}
@@ -242,7 +248,7 @@ const PREC={x:'Posição na ponte, pelo OpenStreetMap.',k:'Posição medida pelo
 const daAba=()=>[...(sel.e?est:[]),...(sel.f?dados.its:[])];
 function pop(o){const g=o.ll.map(n=>n.toFixed(5)).join(',');
  return`<b>${esc(o.rod)}${o.km?', km '+esc(o.km)+(o.fim?' ao '+o.k2:''):''}</b><p>${esc(o.lug)}</p><p>${o.e?'<b>'+NOME[o.st]+'.</b> ':''}${esc(o.tx)}</p>${o.desv?`<p>Desvio: ${esc(o.desv)}</p>`:''}${o.aviso?`<p><b>${esc(o.aviso)}</b></p>`:''}${o.e?`<p>${PREC[o.pr]}</p>`:''}${o.e&&o.pr!='x'?'':`<a href="https://www.google.com/maps/search/?api=1&query=${g}" target="_blank" rel="noopener">Abrir no Google Maps</a>${temRota(o)?`<button class="vd" data-rota="${temRota(o).id}">Ver rota alternativa</button>`:''}`}`}
-const opPop=()=>({maxWidth:280,maxHeight:240,autoPanPaddingTopLeft:[12,$('top').offsetHeight+16],autoPanPaddingBottomRight:[pnq&&!cel()?400:cel()?66:12,12]});
+const opPop=()=>({maxWidth:280,maxHeight:240,autoPanPaddingTopLeft:[12,$('top').offsetHeight+16],autoPanPaddingBottomRight:[pnq&&largo()?470:66,12]});
 /* interditado = listra vermelha, liberado = listra verde, em volta do km; tamanho mínimo na tela para ser vista de longe */
 const lib=L.layerGroup().addTo(map),kd=(a,b)=>111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])*.925),pe=[...Object.values(MS_REAL)];
 function anda(ls,i,k,passo,falta){const o=[];let l=ls[i],n=0;
@@ -288,7 +294,7 @@ function rotulos(){lbs.clearLayers();const cx=[],z=map.getZoom(),_=$('mapa').cla
  if(z>=11){const b=map.getBounds(),ja={};CORR.forEach(([n,l])=>{if(!n||ja[n])return;const v=l.filter(q=>b.contains(q));if(v.length<3)return;ja[n]=1;poe(n,v[v.length>>1],'lrio lcr',[[6,0],[0,6],[-6,0],[0,-6]],0,-970)})}
  esc_.forEach(([r,ll,c])=>(c=='sbr'?sel.f:sel.e)&&(c=='sbr'||z>=7.8||EST.some(e=>e[0]==r))&&poe(r,ll,c,[[0,0]],1,-800))}
 map.on('moveend',()=>dados&&rotulos());
-const cel=()=>innerWidth<=700,folga=()=>{const a=!$('pn').hidden;return{paddingTopLeft:[24,$('top').offsetHeight+24],paddingBottomRight:[a&&!cel()?400:cel()?66:24,a&&cel()?$('pn').offsetHeight+20:24]}};
+const cel=()=>true,largo=()=>innerWidth>700,folga=()=>{const a=!$('pn').hidden;return{paddingTopLeft:[24,$('top').offsetHeight+24],paddingBottomRight:[a&&largo()?470:66,a&&!largo()?$('pn').offsetHeight+20:24]}};
 function enquadra(){const a=pnq=='d'?rota.pernas.flatMap(p=>p[1]):daAba().filter(o=>o.ll&&o.st!='l').map(o=>o.ll);
  if(a.length)map.fitBounds(L.latLngBounds(a).pad(.12),{animate:false,maxZoom:10,...folga()});else map.fitBounds(uf.getBounds(),{animate:false})}
 function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.filter(o=>o.st==s).length,T=n('t'),P=n('p');
@@ -322,8 +328,8 @@ function avisoInicial(){const v=[['BRs',horaBR()],['MSs e desvios',HORA_MS]].fil
 let pnq='',infoAberta=true;
 function cabCel(){const v=$('velho');$('camh').innerHTML=`<b>${esc($('tit').textContent)}</b><p class="hora">${esc($('atu').title)}. ${esc($('hora').textContent)}</p>${v.hidden?'':`<p class="av velho">${esc(v.textContent)}</p>`}`}
 function legenda(){$('lista').innerHTML=`<div class="legm">${$('leg').innerHTML}</div><div class="legc">${$('lg').querySelector('p').innerHTML}</div>`}
-function painel(q){pnq=q;$('pn').hidden=!q;$('pn').className=q;$('inf').setAttribute('aria-expanded',q=='i');$('rts').setAttribute('aria-expanded',q=='d');$('fab').querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));if(!q)return;$('pnt').textContent={d:'Rotas alternativas',i:'Informações',c:'Rodovias e filtros',l:'Legenda'}[q];
- if(q=='c'){$('lista').replaceChildren();cabCel()}else if(q=='l')legenda();else if(q=='d')$('lista').innerHTML='<p class="nota" style="margin-bottom:10px">Toque em um trajeto para ver o caminho no mapa.</p>'+listaRotas();else $('lista').replaceChildren($('sobre').content.cloneNode(true));$('pn').scrollTop=0}
+function painel(q){pnq=q;$('pn').hidden=!q;$('pn').className=q;$('inf').setAttribute('aria-expanded',q=='i');$('rts').setAttribute('aria-expanded',q=='d');$('fab').querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));if(!q)return;$('pnt').textContent={d:'Rotas alternativas',i:'Informações',c:'Rodovias e filtros',l:'Legenda',w:'Clima agora'}[q];$('clb').setAttribute('aria-expanded',q=='w');
+ if(q=='c'){$('lista').replaceChildren();cabCel()}else if(q=='w')clima();else if(q=='l')legenda();else if(q=='d')$('lista').innerHTML='<p class="nota" style="margin-bottom:10px">Toque em um trajeto para ver o caminho no mapa.</p>'+listaRotas();else $('lista').replaceChildren($('sobre').content.cloneNode(true));$('pn').scrollTop=0}
 function carrega(t,p){const d=ler(t);if(!d.its.length)return false;d.its.forEach((o,i)=>o.id='f'+i);dados=d;padrao=p;
  if(p){const x=d.its.find(o=>o.km=='105');if(x)x.aviso='O boletim se contradiz: aqui diz que os km 117 e 118 seguem interditados, mas o item do km 117 informa liberação total. Confirme no 191.'}
  pinta();enquadra();desenha();return true}
@@ -340,16 +346,57 @@ $('mapa').addEventListener('click',e=>{const q=e.target.closest('[data-rota]');i
 $('lista').onclick=e=>{const q=e.target.closest('[data-rota]');if(q)vaiRota(q.dataset.rota)};
 $('inf').onclick=()=>{infoAberta=pnq!='i';painel(infoAberta?'i':'');desenha()};
 $('fecha').onclick=()=>{if(pnq=='i')infoAberta=false;painel('');desenha()};
-map.on('popupopen',()=>{if(cel()&&pnq){if(pnq=='i')infoAberta=false;painel('');rotulos()}});
+map.on('popupopen',()=>{if(!largo()&&pnq){if(pnq=='i')infoAberta=false;painel('');rotulos()}});
 /* celular: filtros vão para o painel de baixo e as opções ficam na barra flutuante à direita */
 function arruma(){const m=cel(),c=$('ctl');if(m&&c.parentNode!=$('cam'))$('cam').append(c);else if(!m&&c.parentNode!=$('top'))$('top').append(c);if(!m&&(pnq=='c'||pnq=='l'))painel(infoAberta?'i':'')}
 $('fab').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=b.dataset.q;
  if(q=='i')$('inf').click();else if(q=='d')$('rts').click();else{painel(pnq==q?'':q);desenha()}};
+$('clb').onclick=()=>{painel(pnq=='w'?(infoAberta?'i':''):'w');desenha()};
 let euM,msgT;const msg=t=>{const e=$('msg');e.textContent=t;e.hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>e.hidden=true,4000)};
 $('eu').onclick=()=>{if(!navigator.geolocation)return msg('Este aparelho não informa a localização.');msg('Procurando sua localização…');map.locate({setView:false,enableHighAccuracy:true,timeout:15000})};
 map.on('locationfound',e=>{euM&&euM.remove();euM=L.layerGroup([L.circle(e.latlng,{radius:Math.min(e.accuracy,3000),className:'eua',renderer:rend,interactive:false}),L.circleMarker(e.latlng,{radius:7,className:'eu',renderer:rend}).bindTooltip('Você está aqui')]).addTo(map);
  map.setView(e.latlng,Math.max(map.getZoom(),9));$('msg').hidden=true});
 map.on('locationerror',e=>msg(e.code==1?'Permita o acesso à localização no navegador para usar este botão.':'Não foi possível achar sua localização.'));
+
+/* ===== CLIMA =====
+   Nuvens: satélite GOES-16 infravermelho (NASA GIBS), sem chave; as partes quentes (chão) ficam transparentes.
+   Chuva: radar do RainViewer (zoom máx. 7) e chuva agora nas cidades pelo Open-Meteo, sem chave. */
+map.createPane('nuvem').style.zIndex=450;map.createPane('radar').style.zIndex=460;
+const CLV={n:true,r:true,g:true};let met=null,rvT=null,giT=null;
+/* endereços do satélite tentados em ordem; o primeiro que responder fica valendo */
+const G='https://gibs.earthdata.nasa.gov/wmts/epsg3857/',NUV=[[G+'best/GOES-East_ABI_Band13_Clean_Infrared/default/default/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png',7],[G+'nrt/GOES-East_ABI_Band13_Clean_Infrared_v0_NRT_ZENJPEG/default/default/GoogleMapsCompatible_Level7/{z}/{y}/{x}.jpg',7],[G+'nrt/GOES-East_ABI_Band13_Clean_Infrared_v0_NRT_ZENJPEG/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.jpg',6]];let NUV0=0;
+const Nuvem=L.GridLayer.extend({createTile(c,done){const t=document.createElement('canvas');t.width=t.height=256;const im=new Image();im.crossOrigin='anonymous';
+ im.onload=()=>{const x=t.getContext('2d');x.drawImage(im,0,0,256,256);try{const d=x.getImageData(0,0,256,256),p=d.data;
+  for(let i=0;i<p.length;i+=4){const v=(p[i]+p[i+1]+p[i+2])/3,a=Math.max(0,Math.min(1,(v-105)/110));p[i]=p[i+1]=p[i+2]=255-a*35;p[i+3]=a*215}x.putImageData(d,0,0)}catch(e){t.style.opacity=.45;t.style.mixBlendMode='screen'}done(null,t)};
+ let n=NUV0;const vai=()=>{const f=NUV[n];if(!f||(f[1]<c.z)){done(null,t);return}im.src=f[0].replace('{z}',c.z).replace('{y}',c.y).replace('{x}',c.x)};im.onerror=()=>{if(n==NUV0&&NUV0<NUV.length-1)NUV0++;n++;vai()};vai();
+
+ return t}});
+/* acima do zoom 7 o satélite é ampliado pelo próprio Leaflet */
+const nuvem=new Nuvem({pane:'nuvem',maxNativeZoom:6,minZoom:4,maxZoom:13,opacity:1,attribution:'Nuvens: NASA GIBS / GOES-16'});
+let radar=null;
+function carregaRadar(){fetch('https://api.rainviewer.com/public/weather-maps.json').then(r=>r.json()).then(j=>{const f=j.radar&&j.radar.past&&j.radar.past.slice(-1)[0];if(!f)return;rvT=f.time*1e3;
+ const nv=L.tileLayer(j.host+f.path+'/256/{z}/{x}/{y}/4/1_0.png',{pane:'radar',maxNativeZoom:7,maxZoom:13,opacity:.75,attribution:'Radar: RainViewer'});
+ if(radar)radar.remove();radar=nv;if(CLV.r)radar.addTo(map);pnq=='w'&&clima()}).catch(()=>{rvT=-1;pnq=='w'&&clima()})}
+const gotas=L.layerGroup();const CHUVA=c=>c>=51&&c<=67||c>=80&&c<=82||c>=95;
+const GOTA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C8 8 5.5 11.3 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 11.3 16 8 12 2.5z" fill="#1d6bff" stroke="#fff" stroke-width="1.6"/></svg>';
+function carregaMet(){const la=CID.map(c=>c[1]).join(','),lo=CID.map(c=>c[2]).join(',');
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=precipitation,weather_code,temperature_2m&timezone=America%2FCampo_Grande`).then(r=>r.json()).then(j=>{const a=Array.isArray(j)?j:[j];
+  met=CID.map((c,i)=>({n:c[0],ll:[c[1],c[2]],mm:+(a[i]&&a[i].current&&a[i].current.precipitation)||0,wc:a[i]&&a[i].current&&a[i].current.weather_code,tc:a[i]&&a[i].current&&a[i].current.temperature_2m,t:a[i]&&a[i].current&&a[i].current.time}));desGotas();pnq=='w'&&clima()}).catch(()=>{met=[];pnq=='w'&&clima()})}
+function desGotas(){gotas.clearLayers();if(!met)return;for(const c of met)if(c.mm>0||CHUVA(c.wc))L.marker(c.ll,{pane:'radar',icon:L.divIcon({className:'gota',html:GOTA,iconSize:[18,18],iconAnchor:[9,16]}),keyboard:false}).bindTooltip(`${esc(c.n)}: chovendo agora${c.mm?`, ${String(c.mm).replace('.',',')} mm na última hora`:''}`).addTo(gotas)}
+gotas.options.pane='radar';
+const hm=t=>{const d=new Date(t+(new Date().getTimezoneOffset()-240)*6e4);return String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')};
+function clima(){if(pnq!='w')return;const ch=met&&met.filter(c=>c.mm>0||CHUVA(c.wc)).sort((a,b)=>b.mm-a.mm);
+ const lst=!met?'<p class="nota">Carregando…</p>':!met.length?'<p class="nota">Não foi possível carregar a chuva nas cidades agora.</p>':ch.length?`<div class="chv">${ch.map(c=>`<span>${esc(c.n)}${c.mm?' · '+String(c.mm).replace('.',',')+' mm':''}</span>`).join('')}</div>`:'<p class="nota">Nenhuma das 79 cidades com chuva neste momento.</p>';
+ const tt=met&&met[0]&&met[0].t?' Dados de '+met[0].t.slice(11,16).replace(':','h')+'.':'';
+ $('lista').innerHTML=`<div id="cl">
+ <label><input type="checkbox" data-c="n" ${CLV.n?'checked':''}><span>Nuvens<small>Satélite GOES-16, infravermelho. Mais branco, nuvem mais alta e fria.</small></span></label>
+ <label><input type="checkbox" data-c="r" ${CLV.r?'checked':''}><span>Chuva no radar<small>${rvT>0?'Imagem das '+hm(rvT)+'.':rvT<0?'Radar indisponível agora.':'Carregando…'} A cobertura de radar em MS pode ser parcial.</small></span></label>
+ <label><input type="checkbox" data-c="g" ${CLV.g?'checked':''}><span>Cidades com chuva agora<small>Gota azul no mapa.</small></span></label></div>
+ <h2>Chovendo agora${ch?` (${ch.length})`:''}</h2>${lst}<p class="nota" style="margin-top:10px">Estimativa por modelo do Open-Meteo, por cidade.${tt} Não substitui os alertas da Defesa Civil.</p>
+ <p class="nota" style="margin-top:8px">Fontes: NASA GIBS (GOES-16), RainViewer e Open-Meteo.</p>`}
+$('lista').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;CLV[k]=e.target.checked;liga()});
+function liga(){const lay={n:nuvem,r:radar,g:gotas};for(const k in lay){const l=lay[k];if(!l)continue;CLV[k]?map.hasLayer(l)||l.addTo(map):l.remove()}}
+liga();carregaRadar();carregaMet();setInterval(()=>{nuvem.redraw();carregaRadar();carregaMet()},10*6e4);
 infoAberta=!cel();arruma();painel(infoAberta?'i':'');
 map.setView([-21.5,-55],7);
 try{localStorage.removeItem('prf-boletim')}catch{}
