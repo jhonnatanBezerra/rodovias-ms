@@ -191,6 +191,8 @@ function ler(txt){const its=[];let st='t';
   const o={st,rod:m[1].toUpperCase()+'-'+m[2].padStart(3,'0'),km:m[3].replace('.',','),k2:m[4],lug:lug.replace(/\s*\/\s*MS\b/,'').replace(/\s*\/\s*/g,' / '),tx:tx.charAt(0).toUpperCase()+tx.slice(1)};
   if(m[1].toUpperCase()=='BR'){o.ll=pos(m[2],num(m[3]));if(m[4]&&num(m[4])>num(m[3]))o.fim=num(m[4])}
   its.push(o)}
+ /* liberação dentro de um trecho com aviso (parcial ou total) da mesma BR: vale o aviso */
+ const av=its.filter(o=>o.st!='l'&&o.rod.startsWith('BR'));its.splice(0,its.length,...its.filter(o=>o.st!='l'||!av.some(x=>x.rod==o.rod&&num(o.km)>=num(x.km)-.5&&num(o.km)<=(x.fim||num(x.km))+.5)));
  const d=txt.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})(?:\D{1,8}(\d{1,2}\s*[h:]\s*\d{0,2}))?/);
  return{its,hora:d?d[1]+(d[2]?' às '+d[2].replace(/\s/g,''):''):''}}
 
@@ -317,7 +319,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-23T10:03:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-23T10:05:00-04:00');
 const HORA_MS=Date.parse('2026-12-22T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
