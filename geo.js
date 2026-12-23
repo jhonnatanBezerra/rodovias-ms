@@ -39,7 +39,6 @@ const EST=[
 ["MS-382","","Perto do trevo Lar, Ponta Porã","t","Erosão levou parte da pista e do acostamento","",[-21.9808,-55.7433],"t"],
 ["MS-384","5","MS-164 – Antônio João, Córrego Oroite","t","Drenagem rompida","",[-22.307,-55.7602],"k"],
 ["MS-384","8","MS-164 – Antônio João","t","Rompimento de pista e aterro","",[-22.2978,-55.7874],"k"],
-["MS-386","73,8","Amambai – Ponta Porã","p","Desvio lateral só para leves, vans e caminhões 3/4","Desvio lateral",[-22.8192,-55.3603],"t"],
 ["MS-386","","Amambai – Iguatemi","p","Voçorocas e dois bueiros rompidos; situação não detalhada","",[-23.3364,-55.0499],"t"],
 ["MS-386","","Amambai, Córrego Morotim","p","Ponte de madeira danificada; situação não detalhada","",[-23.2267,-55.2044],"p"],
 ["MS-386","","Iguatemi – Japorã, Rio Iguatemi","t","Água levou cabeceira e aterro","Sem desvio",[-23.811,-54.5078],"p"],
