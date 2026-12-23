@@ -236,7 +236,7 @@ for(const[r,p]of MS_REAL){let k=0;for(let i=1;i<p.length;i++)k+=111*Math.hypot(p
 
 CID.forEach(c=>L.circleMarker([c[1],c[2]],{radius:3.2,className:'sede',renderer:rend,interactive:false}).addTo(map));
 const pts=L.layerGroup().addTo(map),lbs=L.layerGroup().addTo(map);
-const ver={t:true,p:true,a:true,l:true};const sel={f:true,e:false,d:true};let aba='f';let dados,padrao=true,marks={};
+const ver={t:true,p:true,a:true,l:true};const sel={f:true,e:true,d:true};let aba='f';let dados,padrao=true,marks={};
 const est=EST.map((e,i)=>({id:'e'+i,e:true,st:/não detalhada/.test(e[4])?'a':e[3],rod:e[0],km:e[1],lug:e[2],tx:e[4],desv:e[5],ll:e[6],pr:e[7]}));
 const PREC={x:'Posição na ponte, pelo OpenStreetMap.',k:'Posição medida pelo km informado, em cima da estrada. Pode errar alguns km.',p:'Ponte mais provável do trecho. Confirme no local.',t:'Local exato não informado: o ponto só indica o trecho, em cima da estrada.'};
 const daAba=()=>[...(sel.e?est:[]),...(sel.f?dados.its:[])];
