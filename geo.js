@@ -32,7 +32,6 @@ const EST=[
 ["MS-289","84,4","Amambai – Juti, Córrego Pontei (cerca de 5 km de Amambai)","t","Pista rompida no Córrego Pontei; erosão na faixa (cerca de 42 km) e três bueiros rompidos","",[-23.1506,-55.1886],"k"],
 ["MS-290","10,9","Estrada da Balsinha, Itaquiraí, Rio Amambai","t","Água sobre a ponte","Sem desvio",[-23.1129,-54.2814],"x"],
 ["MS-290","32,4","Naviraí – MS-180","t","Aterro rompido junto à galeria tripla; bloqueio no entroncamento com a MS-180","",[-23.1881,-54.4034],"t"],
-["MS-295","124","Paranhos","p","Veículos pesados proibidos","",[-23.6034,-55.1745],"t"],
 ["MS-382","9,1","Perto do trevo Lar, Ponta Porã","p","Erosão levou parte da pista e do acostamento; tráfego pelo desvio no local, liberado para leves e pesados","Desvio no local, liberado para leves e pesados",[-21.9808,-55.7433],"t"],
 ["MS-384","5","MS-164 – Antônio João","t","Rompimento total da pista e do aterro sobre a galeria","",[-22.307,-55.7602],"k"],
 ["MS-384","8","MS-164 – Antônio João, Córrego Oroite","t","Drenagem e pista rompidas, com enxurrada sobre a pista","",[-22.2978,-55.7874],"k"],
