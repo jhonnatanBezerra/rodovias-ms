@@ -27,7 +27,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 .urb{fill:var(--urb);fill-opacity:1;stroke:var(--urbl);stroke-width:1.2}.perto .sede{display:none}.dst i{color:var(--sub);font-size:13px}.sede{fill:var(--terra);fill-opacity:1;stroke:var(--ink);stroke-width:1.6}
 .rio{stroke:var(--rio);stroke-width:1.1;fill:none}.rig{stroke-width:2.2}.crr{stroke:var(--rio);stroke-width:.9;fill:none;stroke-opacity:.85}.lcr i{font-size:12px}.lrio i{color:var(--rion);font-style:italic!important;text-shadow:0 0 3px var(--terra),0 0 3px var(--terra)}
 .vbr{stroke:var(--br);stroke-width:3;fill:none}.vms{stroke:var(--ms);stroke-width:1.8;fill:none}.ter{stroke-width:1;stroke-opacity:.6}.so-e .vms{stroke-width:2.4}.so-e .ter{stroke-width:1.3}
-.trt{stroke:var(--tot);stroke-width:7.5;fill:none}.trp{stroke:var(--par);stroke-width:6.5;fill:none}.trl{stroke:var(--lib);stroke-width:6;fill:none}.trc{stroke:var(--papel);stroke-width:10;fill:none}.trg{stroke-width:12}.trk{stroke:#3a2c00;stroke-width:9.5}.toq{stroke:#000;stroke-opacity:0;stroke-width:22;fill:none;cursor:pointer}
+.trt{stroke:var(--tot);stroke-width:7.5;fill:none}.trp{stroke:var(--par);stroke-width:6.5;fill:none}.trl{stroke:var(--lib);stroke-width:6;fill:none}.trx{stroke-dasharray:9 7}.trc{stroke:var(--papel);stroke-width:10;fill:none}.trg{stroke-width:12}.trk{stroke:#3a2c00;stroke-width:9.5}.toq{stroke:#000;stroke-opacity:0;stroke-width:22;fill:none;cursor:pointer}
 .so-f .vms,.so-e .vbr{display:none}
 .rcs{stroke:var(--papel);stroke-width:10;fill:none}.rln{stroke:var(--rota);stroke-width:5.5;fill:none}.rdx{stroke-dasharray:9 8}
 .rtl i{font-weight:800;background:var(--rota);color:var(--papel);border-radius:4px;padding:2px 7px 0}.leaflet-div-icon{background:none;border:0}
@@ -63,6 +63,7 @@ button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:v
 <span data-l="d"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="rln rdx"/></svg>Desvio a confirmar</span>
 <span data-l="fex"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="trt"/></svg>Trecho interditado</span>
 <span data-l="fex"><svg viewBox="0 0 34 10"><path d="M2 5H32" class="trc trk"/><path d="M2 5H32" class="trp"/></svg>Parcial ou com restrição</span>
+<span data-l="fx"><svg viewBox="0 0 34 10"><path d="M2 5H32" class="trc trk trx"/><path d="M2 5H32" class="trp trx"/></svg>Parcial a confirmar</span>
 <span data-l="fx"><svg viewBox="0 0 34 10"><path d="M1 5H33" class="trl"/></svg>Trecho liberado</span>
 <span data-l="ex"><svg viewBox="0 0 34 16" style="height:16px"><path d="M17 1.500 23.500 8 17 14.500 10.500 8z" fill="var(--terra)" stroke="var(--ms)" stroke-width="1.8"/></svg>Atenção ou sem detalhe</span>
 <span><svg viewBox="0 0 34 10"><path d="M1 5H33" class="rio rig"/></svg>Rio</span>
@@ -156,8 +157,8 @@ const PADRAO=`PRF INFORMA | 22/12/2026 – 21h20
 📍 BR-487, km 42,6 – Itaquiraí/MS divisa com o PR – Interdição total devido à erosão da cabeceira da ponte sobre o Rio Amambai. Sem previsão para liberação.
 📍 BR 163, km 238 - Caarapó / Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Acesso interditado nos kms 225 e 242. Sem previsão de liberação.
 📍 BR 376, km 26,3 - Fátima do Sul/ Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
-📍 BR 463, km 28 - Ponta Porã/Dourados-  interdição total da pista, em virtude de elevação do nível do rio. Água ocupando a pista. Sem previsão de liberação.
 🟡 Interdição parcial (Pare e Siga/Com restrições)
+📍 BR 463, km 28 - Ponta Porã/Dourados - A confirmar: avisos de que a meia pista foi liberada às 8h de 24/12 para carros pequenos e vans, como o DNIT previa. Ainda não saiu no boletim da PRF. Veículos pesados, de carga e ônibus seguem bloqueados.
 📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
 📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga nos km 116 e 118. O km 118 pode ser interditado a qualquer momento: o nível da água está subindo. Informação da PRF e da Motiva Pantanal (0800 648 0163) citada no relatório do BPMRv e da Agesul de 23/12, às 14h.
 🟢 Liberações
@@ -195,7 +196,7 @@ function ler(txt){const its=[];let st='t';
   if(!m){if(/🟢|^\W*libera/i.test(l))st='l';else if(/🟡|parcial/i.test(l)&&l.length<90)st='p';else if(/🔴|interdi\S+ total/i.test(l)&&l.length<90)st='t';continue}
   const r=l.slice(m.index+m[0].length).replace(/^[\s,–—:-]+/,''),q=r.split(/\s*[–—]\s*|\s*-\s+|\s+-/);
   const lug=q.length>1?q.shift():'',tx=r.slice(lug.length).replace(/^[\s–—-]+/,'');
-  const o={st,rod:m[1].toUpperCase()+'-'+m[2].padStart(3,'0'),km:m[3].replace('.',','),k2:m[4],lug:lug.replace(/\s*\/\s*MS\b/,'').replace(/\s*\/\s*/g,' / '),tx:tx.charAt(0).toUpperCase()+tx.slice(1)};
+  const o={st,cf:/a confirmar/i.test(tx),rod:m[1].toUpperCase()+'-'+m[2].padStart(3,'0'),km:m[3].replace('.',','),k2:m[4],lug:lug.replace(/\s*\/\s*MS\b/,'').replace(/\s*\/\s*/g,' / '),tx:tx.charAt(0).toUpperCase()+tx.slice(1)};
   if(m[1].toUpperCase()=='BR'){o.ll=pos(m[2],num(m[3]));if(m[4]&&num(m[4])>num(m[3]))o.fim=num(m[4])}
   its.push(o)}
  /* liberação dentro de um trecho com aviso (parcial ou total) da mesma BR: vale o aviso */
@@ -298,7 +299,7 @@ const ROTAS=[
  nota:'Rota 19 de 19 do boletim de rotas alternativas do BPMRv e da Agesul de 23/12, às 7h, para veículo leve. O traçado foi desenhado pelo mapa sobre as rodovias indicadas (750 km pelo traçado).'}];
 const RSIT={s:'Desvio oficial',c:'A confirmar',r:'Passa com restrição',l:'Rota liberada'};
 const SEM=[['Itaquiraí → Paraná, pela BR-487','A MS-489 só atende veículos leves e tráfego local. A PRF informa a BR-163 liberada no sentido Guaíra, mas o boletim se contradiz sobre os km 117 e 118: confirme no 191.'],
-['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 está fechada no km 28.'],
+['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 no km 28 tem meia pista para veículos leves, a confirmar.'],
 ['Ponte da MS-274 (Dourados – Deodápolis)','Sem desvio, segundo o BPMRv e a Agesul.'],
 ['MS-145 entre Naviraí e Jateí','Duas pontes interditadas na região do Rio Laranjaí e erosões entre os km 118 e 131, sem desvio.']];
 let rota=ROTAS[0];
@@ -352,8 +353,8 @@ function faixa(o,f){if(o.e)return faixaMS(o,f);const k=+o.rod.slice(3),v=BR[k],a
 const listrado=o=>o.ll&&ver[o.st]&&o.st!='a';
 function listras(){lib.clearLayers();const km=156.543*Math.cos(21.5*Math.PI/180)/2**map.getZoom();
  for(const o of daAba().filter(listrado).sort((a,b)=>'lpt'.indexOf(a.st)-'lpt'.indexOf(b.st)||(b.e?1:0)-(a.e?1:0))){const t=o.st=='t',p=faixa(o,Math.max(1,km*(o.st=='l'?12:o.e?9:14)));if(!p||p.length<2){o.ic=true;continue}o.ic=false;
-  ln(p,{t:'trc trg',p:'trc trk',l:'trc'}[o.st]).addTo(lib);ln(p,'tr'+o.st).addTo(lib);
-  L.polyline(p,{className:'toq',renderer:rend}).bindTooltip(o.rod+(o.km?' km '+o.km+(o.fim?' ao '+o.k2:''):'')+{t:': interditado',p:': parcial ou com restrição',l:': liberado'}[o.st],{sticky:true}).bindPopup(pop(o),opPop()).addTo(lib)}}
+  ln(p,{t:'trc trg',p:'trc trk',l:'trc'}[o.st]+(o.cf?' trx':'')).addTo(lib);ln(p,'tr'+o.st+(o.cf?' trx':'')).addTo(lib);
+  L.polyline(p,{className:'toq',renderer:rend}).bindTooltip(o.rod+(o.km?' km '+o.km+(o.fim?' ao '+o.k2:''):'')+{t:': interditado',p:': parcial ou com restrição',l:': liberado'}[o.st]+(o.cf?' (a confirmar)':''),{sticky:true}).bindPopup(pop(o),opPop()).addTo(lib)}}
 map.on('zoomend',()=>dados&&listras());
 function desenha(){pts.clearLayers();marks={};
  const vr=pnq=='d';if(sel.d)for(const x of [...ROTAS].sort((a,b)=>(a.sit=='s')-(b.sit=='s')))if(x.sit!='r'&&!alerta(x)&&!(vr&&x==rota)){for(const p of x.pernas)ln(p[1],'rcs rfc').addTo(pts);for(const p of x.pernas)L.polyline(p[1],{className:'rln rfn'+(x.sit=='s'||x.sit=='l'?'':' rdx'),renderer:rend,smoothFactor:1.2}).bindTooltip('Desvio: '+x.n,{sticky:true}).on('click',()=>vaiRota(x.id)).addTo(pts)}
@@ -401,7 +402,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-24T08:16:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-24T08:52:00-04:00');
 const HORA_MS=Date.parse('2026-12-23T22:15:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
