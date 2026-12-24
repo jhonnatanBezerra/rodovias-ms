@@ -137,12 +137,12 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <p class="av" id="av0v" hidden></p>
 <div id="av0n" hidden></div>
 <p>Este mapa não é um canal oficial e a situação das estradas muda em horas. Ligue para a <b>PRF (191)</b> ou para a <b>Polícia Militar Rodoviária (198)</b> antes de sair, e não atravesse água na pista.</p>
-<dl><dt>Mapa</dt><dd>atualizado em <span id="av0a"></span></dd><dt>BRs</dt><dd id="av0b"></dd><dt>MSs</dt><dd>BPMRv e Agesul, 23/12/2026 às 14h</dd></dl>
+<dl><dt>Mapa</dt><dd>atualizado em <span id="av0a"></span></dd><dt>BRs</dt><dd id="av0b"></dd><dt>MSs</dt><dd>BPMRv e Agesul, 23/12/2026 às 22h15</dd></dl>
 <button type="button" id="av0k" autofocus>Entendi, ver o mapa</button></dialog>
 <template id="sobre"><div class="fim">
 <p class="av">Este mapa não é um canal oficial e os dados mudam em horas. Antes de viajar, confirme com a PRF (191) ou com a Polícia Militar Rodoviária (198).</p>
 <p><b>Novidades.</b> Este aparelho guarda o que havia no mapa na sua última visita. Quando há boletim novo, o sino mostra quantos avisos apareceram ou mudaram desde então; toque nele para ver a lista. Esses pontos também ficam com um anel azul. Nada é enviado: o histórico fica só neste navegador.</p>
-<p><b>De quando são os dados.</b> A hora no topo é a da última mudança no mapa. Cada fonte tem a sua: BRs: boletim da PRF de 22/12/2026, às 21h20. MSs: BPMRv e Agesul, 23/12/2026, às 14h.</p>
+<p><b>De quando são os dados.</b> A hora no topo é a da última mudança no mapa. Cada fonte tem a sua: BRs: boletim da PRF de 22/12/2026, às 21h20. MSs: BPMRv e Agesul, 23/12/2026, às 22h15.</p>
 <p><b>Rodovias estaduais.</b> Pontes ficam no lugar mapeado. Onde o boletim só diz o trecho, o ponto é ilustrativo: toque nele para ver a precisão. A notícia soma 25 interdições totais, mas só 20 itens deixam isso claro.</p>
 <p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, sobre o traçado do OpenStreetMap, com base em acidentes que a PRF registrou com GPS. Nas pontes conferidas, a diferença ficou entre 50 m e 1 km.</p>
 <p>Traçado das rodovias, pontes, rios e córregos: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
@@ -298,7 +298,7 @@ const ROTAS=[
  nota:'Rota 19 de 19 do boletim de rotas alternativas do BPMRv e da Agesul de 23/12, às 7h, para veículo leve. O traçado foi desenhado pelo mapa sobre as rodovias indicadas (750 km pelo traçado).'}];
 const RSIT={s:'Desvio oficial',c:'A confirmar',r:'Passa com restrição',l:'Rota liberada'};
 const SEM=[['Itaquiraí → Paraná, pela BR-487','A MS-489 só atende veículos leves e tráfego local. A PRF informa a BR-163 liberada no sentido Guaíra, mas o boletim se contradiz sobre os km 117 e 118: confirme no 191.'],
-['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 está fechada no km 28 e a MS-164, no km 65.'],
+['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 está fechada no km 28.'],
 ['Ponte da MS-274 (Dourados – Deodápolis)','Sem desvio, segundo o BPMRv e a Agesul.'],
 ['MS-145 entre Naviraí e Jateí','Duas pontes interditadas na região do Rio Laranjaí e erosões entre os km 118 e 131, sem desvio.']];
 let rota=ROTAS[0];
@@ -392,8 +392,8 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  $('abas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',sel[b.dataset.a]));
  const on={f:'nas BRs de MS',e:'nas rodovias estaduais',x:'nas rodovias de MS'}[aba];
  $('tit').textContent=aba=='n'?sel.d?'Desvios em MS':'Rodovias de MS':T?`${T} ${T>1?'bloqueios totais':'bloqueio total'} ${on}`:P?`Restrições ${on}`:`Nenhum bloqueio ${on}`;
- const hf='PRF, '+(dados.hora||'sem data identificada'),he='BPMRv e Agesul, 23/12/2026 às 14h';
- $('hora').textContent={f:hf,e:he,x:hf+'. MSs às 14h',n:sel.d?'PM Rodoviária e PRF, até 21/12':'Nenhuma rodovia selecionada'}[aba]+'.';
+ const hf='PRF, '+(dados.hora||'sem data identificada'),he='BPMRv e Agesul, 23/12/2026 às 22h15';
+ $('hora').textContent={f:hf,e:he,x:hf+'. MSs às 22h15',n:sel.d?'PM Rodoviária e PRF, até 21/12':'Nenhuma rodovia selecionada'}[aba]+'.';
  [...$('leg').children].forEach(s=>s.hidden=!!s.dataset.l&&(s.dataset.l=='d'?!sel.d:!s.dataset.l.includes(aba)));
  $('sit').hidden=aba=='n';velho();
  const bt=(f,on,t,q)=>`<button data-f="${f}" aria-pressed="${on}">${t} (${q})</button>`;
@@ -401,8 +401,8 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-24T07:10:00-04:00');
-const HORA_MS=Date.parse('2026-12-23T14:00:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-24T08:16:00-04:00');
+const HORA_MS=Date.parse('2026-12-23T22:15:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
  const r=m<1?'agora mesmo':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`+(m%60&&m<600?` ${m%60} min`:''):`há ${Math.floor(m/1440)} dia${m>=2880?'s':''}`;

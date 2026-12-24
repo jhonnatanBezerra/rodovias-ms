@@ -23,7 +23,6 @@ const EST=[
 ["MS-156","10","Amambai, sentido Tacuru","p","Erosão na borda; pare e siga","",[-23.1909,-55.2097],"k"],
 ["MS-156","20","Amambai, sentido Tacuru","p","Enxurrada e erosão lateral; pare e siga","",[-23.2741,-55.1814],"k"],
 ["MS-160","","Tacuru – Sete Quedas, Rio Iguatemi","p","Obra na ponte; pare e siga","",[-23.893,-54.998],"x"],
-["MS-164","65","Ponta Porã, Rio Dourados","t","As duas cabeceiras da ponte caíram em 21/12, às 13h41","",[-22.1131,-55.5112],"x"],
 ["MS-180","12","Juti – Iguatemi, Rio Amambai","p","Cabeceira recomposta; só veículos leves, pesados proibidos","",[-22.9712,-54.5647],"x"],
 ["MS-195","233,5","Porto Murtinho – Ingazeira","t","Vários pontos de alagamento","",[-20.1973,-57.5681],"t"],
 ["MS-270","127","Ponta Porã, entre MS-382 e MS-166","t","Cabeceira da ponte do Córrego Boa Vista rompida; continua interditada","",[-22.036,-55.7951],"p"],
