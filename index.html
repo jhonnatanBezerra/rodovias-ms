@@ -158,7 +158,7 @@ const PADRAO=`PRF INFORMA | 22/12/2026 – 21h20
 📍 BR 163, km 238 - Caarapó / Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Acesso interditado nos kms 225 e 242. Sem previsão de liberação.
 📍 BR 376, km 26,3 - Fátima do Sul/ Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
 🟡 Interdição parcial (Pare e Siga/Com restrições)
-📍 BR 463, km 28 - Ponta Porã/Dourados - A confirmar: avisos de que a meia pista foi liberada às 8h de 24/12 para carros pequenos e vans, como o DNIT previa. Ainda não saiu no boletim da PRF. Veículos pesados, de carga e ônibus seguem bloqueados.
+📍 BR 463, km 28 - Ponta Porã/Dourados - Trecho Ponta Porã x Dourados liberado para veículos leves (boletim de 24/12, recebido às 09h11). Veículos pesados, de carga e ônibus seguem bloqueados.
 📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
 📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga nos km 116 e 118. O km 118 pode ser interditado a qualquer momento: o nível da água está subindo. Informação da PRF e da Motiva Pantanal (0800 648 0163) citada no relatório do BPMRv e da Agesul de 23/12, às 14h.
 🟢 Liberações
@@ -299,7 +299,7 @@ const ROTAS=[
  nota:'Rota 19 de 19 do boletim de rotas alternativas do BPMRv e da Agesul de 23/12, às 7h, para veículo leve. O traçado foi desenhado pelo mapa sobre as rodovias indicadas (750 km pelo traçado).'}];
 const RSIT={s:'Desvio oficial',c:'A confirmar',r:'Passa com restrição',l:'Rota liberada'};
 const SEM=[['Itaquiraí → Paraná, pela BR-487','A MS-489 só atende veículos leves e tráfego local. A PRF informa a BR-163 liberada no sentido Guaíra, mas o boletim se contradiz sobre os km 117 e 118: confirme no 191.'],
-['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 no km 28 tem meia pista para veículos leves, a confirmar.'],
+['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 no km 28 está liberada só para veículos leves.'],
 ['Ponte da MS-274 (Dourados – Deodápolis)','Sem desvio, segundo o BPMRv e a Agesul.'],
 ['MS-145 entre Naviraí e Jateí','Duas pontes interditadas na região do Rio Laranjaí e erosões entre os km 118 e 131, sem desvio.']];
 let rota=ROTAS[0];
@@ -402,7 +402,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-24T09:10:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-24T09:11:00-04:00');
 const HORA_MS=Date.parse('2026-12-24T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
