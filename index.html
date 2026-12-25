@@ -143,7 +143,7 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <template id="sobre"><div class="fim">
 <p class="av">Este mapa não é um canal oficial e os dados mudam em horas. Antes de viajar, confirme com a PRF (191) ou com a Polícia Militar Rodoviária (198).</p>
 <p><b>Novidades.</b> Este aparelho guarda o que havia no mapa na sua última visita. Quando há boletim novo, o sino mostra quantos avisos apareceram ou mudaram desde então; toque nele para ver a lista. Esses pontos também ficam com um anel azul. Nada é enviado: o histórico fica só neste navegador.</p>
-<p><b>De quando são os dados.</b> A hora no topo é a da última mudança no mapa. Cada fonte tem a sua: BRs: boletim da PRF de 24/12/2026, às 11h20. MSs: BPMRv e Agesul, 25/12/2026, às 7h.</p>
+<p><b>De quando são os dados.</b> A hora no topo é a da última mudança no mapa. Cada fonte tem a sua: BRs: boletim da PRF de 25/12/2026, às 13h15. MSs: BPMRv e Agesul, 25/12/2026, às 7h.</p>
 <p><b>Rodovias estaduais.</b> Pontes ficam no lugar mapeado. Onde o boletim só diz o trecho, o ponto é ilustrativo: toque nele para ver a precisão. A notícia soma 25 interdições totais, mas só 20 itens deixam isso claro.</p>
 <p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, sobre o traçado do OpenStreetMap, com base em acidentes que a PRF registrou com GPS. Nas pontes conferidas, a diferença ficou entre 50 m e 1 km.</p>
 <p>Traçado das rodovias, pontes, rios e córregos: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
@@ -152,28 +152,18 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="geo.js"></script>
 <script>{
-const PADRAO=`PRF INFORMA | 24/12/2026 – 11h20
+const PADRAO=`PRF INFORMA | 25/12/2026 – 13h15
 🔴 Interdição total
 📍 BR-487, km 42,6 – Itaquiraí/MS divisa com o PR – Interdição total devido à erosão da cabeceira da ponte sobre o Rio Amambai. Sem previsão para liberação.
-📍 BR 163, km 238 - Caarapó / Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Acesso interditado nos kms 225 e 242. Sem previsão de liberação.
-📍 BR 376, km 26,3 - Fátima do Sul/ Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
+📍 BR 376, km 26,3 - Fátima do Sul/Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
 🟡 Interdição parcial (Pare e Siga/Com restrições)
-📍 BR 463, km 28 - Ponta Porã/Dourados - Ponte sobre o Rio Dourados liberada só para veículos de pequeno porte e vans, em pare e siga. A circulação será interrompida às 18h. Veículos pesados, de carga e ônibus seguem bloqueados.
 📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
-📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163.
-🟢 Liberações
-📍 BR-163, km 206 – Caarapó/MS – Pista totalmente liberada.
-📍 BR-060, km 667 – Bela Vista/MS – Pista totalmente liberada.
-📍 BR-163, km 142 – Naviraí/MS – Pista totalmente liberada.
-📍 BR-163, km 176 – Juti/MS – Pista totalmente liberada.
-📍 BR-163, km 185 – Juti/MS – Pista totalmente liberada.
-📍 BR-163, km 188 – Juti/MS – Pista totalmente liberada.
-📍 BR-163, km 190 – Caarapó/MS – Pista totalmente liberada.
-📍 BR-262, km 706 – Corumbá/MS – Pista totalmente liberada. Obs: Sistema de Pare e Siga, segundo informe da AGESUL deve ser retomado dia 11/01/27.
-📍 BR-163, km 127 – Naviraí/MS – Pista Totalmente liberada.
-📍 BR-163, km 105 – Naviraí/MS – Pista totalmente liberada no sentido decrescente(Guaíra/PR), em virtude de liberação do km 116, porém no sentido crescente liberada somente até o 116, em virtude dos km 117 e 118 ainda estarem totalmente interditados.
-📍 BR-163, km 117 – Itaquiraí/MS – Pista totalmente liberada, após obras emergenciais executadas pela Concessionária Motiva Pantanal dos kms 117 a 119.
-📍 BR-163, km 132 ao km 137 – Naviraí/MS – Pista totalmente liberada, após obras emergenciais executadas pela Concessionária Motiva Pantanal no km 135.
+📍 BR 463, km 28 - Ponta Porã/Dourados -  Liberado com pare-siga das 06h às 18h. Será permitido apenas o tráfego de veículos de pequeno porte e Vans, na ponte do Rio Dourado. O fluxo será novamente interrompido às 18h.
+📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163. Item do boletim de 24/12 às 11h20; não consta no boletim das 13h15 de 25/12, mantido até confirmação.
+🟢 Trechos liberados
+📍 BR 163, km 238 - Caarapó/Dourados -  Pista totalmente liberada. Segundo a concessionária Motiva Pantanal e o BPMRv, os acessos nos km 225 (Caarapó) e 242 (Dourados) também estão totalmente liberados; o trecho segue monitorado.
+🟢 Trechos em monitoramento (alteração de status a qualquer momento)
+📍 BR-262, km 706 – Corumbá/MS – Pista totalmente liberada. Obs: Segundo informe da AGESUL deve ser retomado dia 11/01/27.
 📍 BR-267, km 347 – Maracaju/MS – Ponte sobre o Rio Brilhante liberada pelo DNIT às 11h do dia 19/12 (permanece sendo monitorada).`;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SV={t:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--tot)" stroke="#fff" stroke-width="1.5"/><path d="M6 12h12" stroke="#fff" stroke-width="4"/></svg>',
@@ -402,7 +392,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-25T14:09:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-25T14:19:00-04:00');
 const HORA_MS=Date.parse('2026-12-25T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
