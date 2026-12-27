@@ -29,7 +29,7 @@ const EST=[
 ["MS-180","12","Juti – Iguatemi, Rio Amambai","p","Cabeceira recomposta; só veículos leves, pesados proibidos","",[-22.9712,-54.5647],"x"],
 ["MS-195","233,5","Porto Murtinho – Ingazeira","t","Vários pontos de alagamento","",[-20.1973,-57.5681],"t"],
 ["MS-274","55,2","Dourados – Deodápolis","t","Ponte de madeira da Vazante do Rio Dourados, perto de Porto Vilma: cabeceira erodida e rio junto ao tabuleiro","Sem desvio",[-22.0691,-54.2297],"p"],
-["MS-276","45","Lagoa Bonita – Indápolis, Rio Dourados","t","Água sobre a pista","De Deodápolis pela MS-145 até a BR-267",[-22.2396,-54.3094],"x"],
+["MS-276","45","Lagoa Bonita – Indápolis, Rio Dourados","a","Ponte liberada a todos os veículos na tarde de 27/12 (BPMRv/Agesul); segue em atenção: pode voltar a alagar com chuva e há erosão na pista. Não atravesse com água sobre a pista","",[-22.2396,-54.3094],"x"],
 ["MS-280","3,4","Caarapó – Laguna Carapã","t","Totalmente interditada; obra da Agesul, sem previsão","",[-22.5872,-55.0223],"t"],
 ["MS-283","10,1","Juti – MS-147","p","Só veículos leves; liberação total depende do tempo","",[-22.75,-54.45],"t"],
 ["MS-289","84,4","Amambai – Juti, Córrego Pontei (cerca de 5 km de Amambai)","t","Pista rompida no Córrego Pontei; erosão na faixa (cerca de 42 km) e três bueiros rompidos","",[-23.1506,-55.1886],"k"],
