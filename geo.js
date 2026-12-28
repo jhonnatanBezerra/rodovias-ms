@@ -43,7 +43,7 @@ const EST=[
 ["MS-180","94","Iguatemi – Japorã, Rio Iguatemi (trecho comum com a MS-386)","t","Cabeceira e aterro levados pela correnteza; tabuleiro separado da pista; aguardando o rio baixar e contrato","Sem desvio",[-23.811,-54.5078],"p"],
 ["MS-467","27,6","Porto Murtinho, Cachoeira do Apa","p","Liberada no sábado (19), com restrição a caminhões","",[-22.1505,-57.5311],"t"],
 ["MS-475","53,4 e 56,3","Novo Horizonte do Sul","p","Pista desabou; tráfego pelos desvios, liberado para leves e pesados; no km 53 (Linha Toco Ipê), risco de o asfalto ceder","Desvios liberados para leves e pesados",[-22.5915,-53.8983],"t"],
-["MS-481","7,3","Aral Moreira, Rio Verde","t","Ponte de madeira em reconstrução: vigas e tabuleiro danificados pela cheia","",[-22.8627,-55.4873],"x"],
+["MS-481","15,6","Aral Moreira, Rio Verde","t","Ponte de madeira em reconstrução: vigas e tabuleiro danificados pela cheia","",[-22.8627,-55.4873],"x"],
 ["MS-485","10,6","Secador – Amambai","p","Desmoronamento na cabeceira da ponte; só veículos leves","",[-23.0299,-55.4118],"p"],
 ["MS-386","73,8","Amambai – Ponta Porã","p","Agesul refaz o aterro: pista interditada no ponto da obra","Desvio lateral, liberado para todos os veículos",[-22.761,-55.4257],"t"],
 ["MS-489","","Naviraí – Porto Caiuá","p","Só leves e tráfego local; lado do Paraná interditado","",[-23.0911,-54.005],"t"],
