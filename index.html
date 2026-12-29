@@ -155,8 +155,8 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 const PADRAO=`PRF INFORMA | 25/12/2026 – 13h15
 🔴 Interdição total
 📍 BR-487, km 42,6 – Itaquiraí/MS divisa com o PR – Interdição total devido à erosão da cabeceira da ponte sobre o Rio Amambai. Sem previsão para liberação.
-📍 BR 376, km 26,3 - Fátima do Sul/Dourados -  Interdição total da pista, em virtude de elevação do nível do Rio Dourados. Água ocupando a pista. Sem previsão de liberação.
 🟡 Interdição parcial (Pare e Siga/Com restrições)
+📍 BR 376, km 26,3 - Fátima do Sul/Dourados - Ponte sobre o Rio Dourados liberada em meia pista, no sistema pare e siga, para todos os tipos de veículos, às 19h de 28/12, segundo o DNIT. Reduza a velocidade; o nível do rio segue monitorado. Ainda não consta em boletim da PRF.
 📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
 📍 BR 463, km 28 - Ponta Porã/Dourados -  Liberado com pare-siga das 06h às 18h. Será permitido apenas o tráfego de veículos de pequeno porte e Vans, na ponte do Rio Dourado. O fluxo será novamente interrompido às 18h.
 📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163. Item do boletim de 24/12 às 11h20; não consta no boletim das 13h15 de 25/12, mantido até confirmação.
@@ -392,7 +392,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-28T22:08:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-29T06:11:00-04:00');
 const HORA_MS=Date.parse('2026-12-28T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
