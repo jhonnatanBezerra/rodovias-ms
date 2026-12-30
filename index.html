@@ -155,8 +155,8 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 const PADRAO=`PRF INFORMA | 25/12/2026 – 13h15
 🔴 Interdição total
 📍 BR-487, km 42,6 – Itaquiraí/MS divisa com o PR – Interdição total devido à erosão da cabeceira da ponte sobre o Rio Amambai. Sem previsão para liberação.
-📍 BR-463, km 28 – Ponta Porã/Dourados – Interdição total na ponte sobre o Rio Dourados, nos dois sentidos e para todos os veículos, das 16h de 29/12 às 6h de 30/12, para instalação de ponte metálica provisória pelo DNIT; nem veículos de emergência passam. Depois volta o pare e siga das 6h às 18h, só para veículos de pequeno porte e vans. Aviso da PRF e do DNIT de 29/12; ainda não consta em boletim da PRF.
 🟡 Interdição parcial (Pare e Siga/Com restrições)
+📍 BR-463, km 28 – Ponta Porã/Dourados – Ponte metálica provisória do DNIT instalada sobre o Rio Dourados; desde as 6h de 30/12 a ponte está liberada para todos os tipos de veículos, inclusive pesados, no sistema pare e siga das 6h às 18h, porque ainda não há passagem em duas pistas (PRF e DNIT, 30/12). Segundo o DNIT, a operação vale pelo menos até 4/1/2027. Ainda não consta em boletim da PRF.
 📍 BR 376, km 26,3 - Fátima do Sul/Dourados - Ponte sobre o Rio Dourados liberada em meia pista, no sistema pare e siga, para todos os tipos de veículos, às 19h de 28/12, segundo o DNIT. Reduza a velocidade; o nível do rio segue monitorado. Ainda não consta em boletim da PRF.
 📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
 📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163. Item do boletim de 24/12 às 11h20; não consta no boletim das 13h15 de 25/12, mantido até confirmação.
@@ -289,7 +289,7 @@ const ROTAS=[
  nota:'Rota 19 de 19 do boletim de rotas alternativas do BPMRv e da Agesul de 23/12, às 7h, para veículo leve. O traçado foi desenhado pelo mapa sobre as rodovias indicadas (750 km pelo traçado).'}];
 const RSIT={s:'Desvio oficial',c:'A confirmar',r:'Passa com restrição',l:'Rota liberada'};
 const SEM=[['Itaquiraí → Paraná, pela BR-487','A MS-489 está interditada por erosão, sem desvio no local (Agesul, 28/12). A PRF informa a BR-163 liberada no sentido Guaíra, mas o boletim se contradiz sobre os km 117 e 118: confirme no 191.'],
-['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 no km 28 está fechada das 16h de 29/12 às 6h de 30/12 e, fora disso, liberada só para veículos leves das 6h às 18h.'],
+['Dourados → Ponta Porã','Não está entre as 19 rotas do BPMRv e da Agesul de 23/12. A rota Ponta Porã → Dourados (497 km) faz o caminho no sentido contrário. A BR-463 no km 28 está em pare e siga das 6h às 18h, liberada para todos os tipos de veículos desde as 6h de 30/12 (PRF e DNIT).'],
 ['Ponte da MS-274 (Dourados – Deodápolis)','Sem desvio, segundo o BPMRv e a Agesul.'],
 ['MS-145 entre Naviraí e Jateí','Duas pontes interditadas na região do Rio Laranjaí e erosões entre os km 118 e 131, sem desvio.']];
 let rota=ROTAS[0];
@@ -392,7 +392,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-30T10:09:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-30T11:10:00-04:00');
 const HORA_MS=Date.parse('2026-12-29T07:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
