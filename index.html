@@ -158,7 +158,7 @@ const PADRAO=`PRF INFORMA | 25/12/2026 – 13h15
 🟡 Interdição parcial (Pare e Siga/Com restrições)
 📍 BR-463, km 28 – Ponta Porã/Dourados – Ponte metálica provisória do DNIT instalada sobre o Rio Dourados; desde as 6h de 30/12 a ponte está liberada para todos os tipos de veículos, inclusive pesados, no sistema pare e siga das 6h às 18h, porque ainda não há passagem em duas pistas (PRF e DNIT, 30/12). Segundo o DNIT, a operação vale pelo menos até 4/1/2027. Ainda não consta em boletim da PRF.
 📍 BR 376, km 26,3 - Fátima do Sul/Dourados - Ponte sobre o Rio Dourados liberada em meia pista, no sistema pare e siga, para todos os tipos de veículos, às 19h de 28/12, segundo o DNIT. Reduza a velocidade; o nível do rio segue monitorado. Ainda não consta em boletim da PRF.
-📍 BR-267, KM 624,5 – Porto Murtinho - Tráfego foi liberado por desvio, somente no período diurno, do amanhecer até às 18 horas (com restrição climática) - A passagem pelo desvio sobre o Córrego São Paulo está liberada para todos os tipos de veículos, porém exige atenção redobrada devido às condições precárias da pista (presença de água e pedras soltas). O fluxo segue sob controle do Exército Brasileiro e está condicionado ao nível do córrego: em caso de chuva e elevação da água, o trecho será imediatamente interditado. Motoristas devem trafegar em velocidade reduzida e manter distância segura.
+📍 BR-267, KM 624,5 – Porto Murtinho - Ponte de madeira provisória liberada pelo DNIT na manhã de 31/12 para veículos de até 40 toneladas; Porto Murtinho volta a ter ligação por estrada. Reduza a velocidade, redobre a atenção à sinalização na travessia e respeite o limite de peso. O DNIT não informou se a passagem continua só no período diurno (até 18h), como no desvio anterior pelo Córrego São Paulo.
 📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163. Item do boletim de 24/12 às 11h20; não consta no boletim das 13h15 de 25/12, mantido até confirmação.
 🟢 Trechos liberados
 📍 BR-163, km 238 – Caarapó/Dourados – Pista totalmente liberada nos dois sentidos às 18h40 de 26/12, segundo a PRF, após o pare e siga causado por erosão no sábado. O trecho não consta no boletim da Operação El Niño das 7h de 27/12; segue monitorado.
@@ -199,10 +199,10 @@ const sg=(br,a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b),m=BR[br].filter(p=>p
 const cid=n=>{const c=CID.find(c=>c[0]==n);return[c[1],c[2]]},NA=[-22.4995,-54.8646],K7=pos(463,7),SP=[-22.622,-55.622];
 /* sit: s = desvio oficial, c = a confirmar, r = passagem restrita. pernas: [nome, pontos, traçado real?] ; usa: trechos de BR percorridos */
 const ROTAS=[
-{id:'r3',n:'Jardim → Porto Murtinho',sit:'r',meta:'Só do amanhecer às 18h',evita:['BR-267',624.5],usa:[['267',482.0,683]],
+{id:'r3',n:'Jardim → Porto Murtinho',sit:'r',meta:'Ponte provisória, até 40 t',evita:['BR-267',624.5],usa:[['267',482.0,683]],
  pernas:[['BR-267',sg(267,482.0,683),1]],
- passos:['Siga pela BR-267. No km 624,5 há um desvio ao lado, sobre o Córrego São Paulo.','Passe devagar e mantenha distância: há água e pedras soltas na pista.','Se chover e o córrego subir, o Exército fecha a passagem na hora.'],
- nota:'Liberado para todos os veículos, segundo a PRF em 21/12, às 13h30. O desvio pela MS-185 e MS-267, divulgado de manhã, proibia veículos acima de 10 toneladas.'},
+ passos:['Siga pela BR-267. No km 624,5 passe pela ponte de madeira provisória do DNIT, liberada na manhã de 31/12 para veículos de até 40 toneladas.','Reduza a velocidade e respeite a sinalização e o limite de peso.','O DNIT não informou se a passagem segue só de dia (até 18h); confirme pelo 191 antes de sair à noite.'],
+ nota:'Ponte liberada pelo DNIT na manhã de 31/12 (até 40 t). Antes, a passagem era por um desvio sobre o Córrego São Paulo, só do amanhecer às 18h.'},
 {id:'r4',n:'Ivinhema → Naviraí, pela MS-141',sit:'r',meta:'Só veículos leves, por desvios locais',usa:[],
  pernas:[['MS-141',RT.g,1]],
  passos:['Km 100, perto da Usina Adecoagro: desvio pelo canavial.','Km 125, na Ponte Preta: meia pista, veículos pesados proibidos.','Km 139,2, perto de Sete Placas: desvio de 5 km pelo canavial, ou 75 km pela MS-283 até Novo Horizonte do Sul.'],
@@ -392,7 +392,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2026-12-31T11:10:00-04:00');
+const ATUALIZADO=Date.parse('2026-12-31T12:15:00-04:00');
 const HORA_MS=Date.parse('2026-12-30T18:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
