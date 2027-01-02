@@ -28,7 +28,7 @@ const EST=[
 ["MS-295","161,5","Paranhos","a","Meia pista; serviço em finalização","",[-23.896,-55.429],"t"],
 ["MS-180","12","Juti – Iguatemi, Rio Amambai","p","Cabeceira recomposta; só veículos leves, pesados proibidos","",[-22.9712,-54.5647],"x"],
 ["MS-195","233,5","Porto Murtinho – Ingazeira","a","Liberada no boletim das 18h de 30/12 (BPMRv/Agesul), depois de vários pontos de alagamento; trafegue com cautela","",[-20.1973,-57.5681],"t"],
-["MS-274","55,2","Dourados – Deodápolis","t","Ponte de madeira da Vazante do Rio Dourados, perto de Porto Vilma: cabeceira erodida e rio junto ao tabuleiro","Sem desvio",[-22.0691,-54.2297],"p"],
+["MS-274","55,2","Dourados – Deodápolis","a","Ponte de madeira da Vazante do Rio Dourados, perto de Porto Vilma: liberada (BPMRv/Agesul, 18h de 1º/1); trafegue com cautela","",[-22.0691,-54.2297],"p"],
 ["MS-276","45","Lagoa Bonita – Indápolis, Rio Dourados","a","Ponte liberada a todos os veículos na tarde de 27/12 (BPMRv/Agesul); segue em atenção: pode voltar a alagar com chuva e há erosão na pista. Não atravesse com água sobre a pista","",[-22.2396,-54.3094],"x"],
 ["MS-280","3,4","Caarapó – Laguna Carapã","p","Agesul recupera a estrada; tráfego pelo desvio no local, só veículos leves (Agesul, 28/12)","Desvio no local, só para veículos leves",[-22.5872,-55.0223],"t"],
 ["MS-283","10,1","Juti – MS-147","p","Só veículos leves; liberação total depende do tempo","",[-22.75,-54.45],"t"],
