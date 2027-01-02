@@ -143,7 +143,7 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <template id="sobre"><div class="fim">
 <p class="av">Este mapa não é um canal oficial e os dados mudam em horas. Antes de viajar, confirme com a PRF (191) ou com a Polícia Militar Rodoviária (198).</p>
 <p><b>Novidades.</b> Este aparelho guarda o que havia no mapa na sua última visita. Quando há boletim novo, o sino mostra quantos avisos apareceram ou mudaram desde então; toque nele para ver a lista. Esses pontos também ficam com um anel azul. Nada é enviado: o histórico fica só neste navegador.</p>
-<p><b>De quando são os dados.</b> A hora no topo é a da última mudança no mapa. Cada fonte tem a sua: BRs: boletim da PRF de 25/12/2026, às 13h15. MSs: BPMRv e Agesul, 01/01/2027, às 18h; MS-470: BPMRv, manhã de 02/01/2027.</p>
+<p><b>De quando são os dados.</b> A hora no topo é a da última mudança no mapa. Cada fonte tem a sua: BRs: boletim da PRF de 02/01/2027, às 8h35. MSs: BPMRv e Agesul, 01/01/2027, às 18h; MS-470: BPMRv, manhã de 02/01/2027.</p>
 <p><b>Rodovias estaduais.</b> Pontes ficam no lugar mapeado. Onde o boletim só diz o trecho, o ponto é ilustrativo: toque nele para ver a precisão. Na manhã de 2/1, o BPMRv confirmou a interdição da MS-470 entre Itaporã e Douradina, por risco de queda da ponte do Rio Panambizinho; o boletim não diz se é total ou parcial, e o ponto no mapa é ilustrativo. No boletim das 18h de 1º/1, a ponte da MS-274 no km 55,2 (Dourados – Deodápolis, Porto Vilma) foi liberada. No das 7h de 1º/1, a MS-195 (km 233,5), a MS-160 (km 116,4) e a MS-290 (km 10,9, Estrada da Balsinha) seguem liberadas, e o desvio da MS-382 no km 9,1 passou a aceitar só veículos de até 10 t; o mapa mostra 15 interdições totais em MSs. A MS-276 no km 45, liberada na tarde de 27/12, não aparece entre as interdições.</p>
 <p>As listras vermelhas (interditado), amarelas (parcial) e verdes (liberado) marcam o local, não o tamanho exato do trecho. Os pontos das BRs são calculados pelo km, sobre o traçado do OpenStreetMap, com base em acidentes que a PRF registrou com GPS. Nas pontes conferidas, a diferença ficou entre 50 m e 1 km.</p>
 <p>Traçado das rodovias, pontes, rios e córregos: © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</p>
@@ -152,13 +152,13 @@ li strong{font-weight:800;font-size:16px;display:block}li .tx,.nota{color:var(--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="geo.js"></script>
 <script>{
-const PADRAO=`PRF INFORMA | 25/12/2026 – 13h15
+const PADRAO=`PRF INFORMA | 02/01/2027 – 08h35
 🔴 Interdição total
 📍 BR-487, km 42,6 – Itaquiraí/MS divisa com o PR – Interdição total devido à erosão da cabeceira da ponte sobre o Rio Amambai. Sem previsão para liberação.
 🟡 Interdição parcial (Pare e Siga/Com restrições)
-📍 BR-463, km 28 – Ponta Porã/Dourados – Ponte metálica provisória do DNIT instalada sobre o Rio Dourados; desde as 6h de 30/12 a ponte está liberada para todos os tipos de veículos, inclusive pesados, no sistema pare e siga das 6h às 18h, porque ainda não há passagem em duas pistas (PRF e DNIT, 30/12). Das 18h às 6h a ponte fica totalmente bloqueada, até nova avaliação do DNIT (DNIT, 31/12). Segundo o DNIT, a operação vale pelo menos até 4/1/2027. Ainda não consta em boletim da PRF.
+📍 BR-463, km 28 – Ponta Porã/Dourados – Ponte metálica provisória do DNIT instalada sobre o Rio Dourados; desde as 6h de 30/12 a ponte está liberada para todos os tipos de veículos, inclusive pesados, no sistema pare e siga das 6h às 18h, porque ainda não há passagem em duas pistas (PRF e DNIT, 30/12). Das 18h às 6h a ponte fica totalmente bloqueada, até nova avaliação do DNIT (DNIT, 31/12). Segundo o DNIT, a operação vale pelo menos até 4/1/2027. Confirmado no boletim da PRF das 8h35 de 2/1.
 📍 BR-267, KM 624,5 – Porto Murtinho - Ponte de madeira provisória liberada pelo DNIT na manhã de 31/12 para veículos de até 40 toneladas; Porto Murtinho volta a ter ligação por estrada. Reduza a velocidade, redobre a atenção à sinalização na travessia e respeite o limite de peso. O DNIT não informou se a passagem continua só no período diurno (até 18h), como no desvio anterior pelo Córrego São Paulo.
-📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163. Item do boletim de 24/12 às 11h20; não consta no boletim das 13h15 de 25/12, mantido até confirmação.
+📍 BR-163, km 116 ao km 118 – Naviraí/Itaquiraí – Pare e siga no km 116. O km 118 pode ser interditado totalmente a qualquer momento. Concessionária Motiva Pantanal: 0800 648 0163. Item do boletim de 24/12 às 11h20; não consta nos boletins das 13h15 de 25/12 e das 8h35 de 2/1, mantido até confirmação.
 🟢 Trechos liberados
 📍 BR 376, km 26,3 - Fátima do Sul/Dourados - Ponte sobre o Rio Dourados: circulação nos dois sentidos restabelecida na noite de 30/12, após reparos provisórios do DNIT (antes, meia pista em pare e siga desde 28/12). Reparos ainda provisórios; reduza a velocidade. Ainda não consta em boletim da PRF.
 📍 BR-163, km 238 – Caarapó/Dourados – Pista totalmente liberada nos dois sentidos às 18h40 de 26/12, segundo a PRF, após o pare e siga causado por erosão no sábado. O trecho não consta no boletim da Operação El Niño das 7h de 27/12; segue monitorado.
@@ -391,7 +391,7 @@ function pinta(){aba=sel.f?sel.e?'x':'f':sel.e?'e':'n';const L=daAba(),n=s=>L.fi
  if(pnq=='d'&&!sel.d)painel(infoAberta?'i':'');else if(pnq=='l')legenda();cabCel()}
 /* aviso automático: aparece quando os dados mostrados passam de 12 horas (horário de MS, UTC-4) */
 /* hora da última mudança publicada no mapa (horário de MS) */
-const ATUALIZADO=Date.parse('2027-01-02T12:10:00-04:00');
+const ATUALIZADO=Date.parse('2027-01-02T13:10:00-04:00');
 const HORA_MS=Date.parse('2027-01-01T18:00:00-04:00');
 function horaBR(){const m=(dados.hora||'').match(/(\d+)\/(\d+)\/(\d+)(?: às (\d+)\D?(\d*))?/);if(!m)return NaN;const d=(v,n=2)=>String(v||0).padStart(n,'0');return Date.parse(`${m[3].length==2?'20'+m[3]:m[3]}-${d(m[2])}-${d(m[1])}T${d(m[4])}:${d(m[5])}:00-04:00`)}
 function atu(){const d=new Date(ATUALIZADO+(new Date().getTimezoneOffset()-240)*6e4),m=Math.round((Date.now()-ATUALIZADO)/6e4),hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0'),dia=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
